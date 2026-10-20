@@ -17,6 +17,3 @@ yarn.lock
 # Database
 data/init_db.sql
 data/backup/*
-
-# Submodules
-src/lib/utils/GluingFumens

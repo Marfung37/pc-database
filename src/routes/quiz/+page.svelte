@@ -11,7 +11,7 @@
   import { decodeWrapper } from '$lib/utils/fumenUtils';
   import { SvelteSet } from 'svelte/reactivity';
   import { type Action, keybinds } from '$lib/tetris/Keybind';
-  import type { Fumen, Piece } from '$lib/types';
+  import type { Fumen, Mino } from '$lib/types';
   import { toast } from 'svelte-sonner';
 
   export let data;
@@ -186,7 +186,7 @@
   }
 
   function drawQueue(context: CanvasRenderingContext2D, queue: TetrisQueue) {
-    context.fillStyle = get_colour(PieceEnum.X);
+    context.fillStyle = get_colour(PieceEnum._);
     context.fillRect(0, 0, 4, 14);
     let preview = queue.preview();
     for (let i = 0; i < Math.min(preview.length, 5); i++) {
@@ -206,10 +206,10 @@
   }
 
   function drawHold(context: CanvasRenderingContext2D, hold: PieceEnum) {
-    context.fillStyle = get_colour(PieceEnum.X);
+    context.fillStyle = get_colour(PieceEnum._);
     context.fillRect(0, 0, 4, 2);
 
-    if (hold != PieceEnum.X) {
+    if (hold != PieceEnum._) {
       let shiftX = 0;
       let shiftY = 0;
       if (hold != PieceEnum.I && hold != PieceEnum.O) {
@@ -229,7 +229,7 @@
     piece: TetrisBoardPiece,
     opacity: string = ''
   ) {
-    if (piece.type === PieceEnum.X) return;
+    if ([PieceEnum._, PieceEnum.X].includes(piece.type)) return;
     if (opacity === undefined) {
       opacity = '';
     }
@@ -253,7 +253,7 @@
           continue;
         }
         const cell = field[row][col];
-        const index = cell == '_' ? PieceEnum.X : PieceEnum[cell as Piece];
+        const index = PieceEnum[cell as Mino];
 
         context.fillStyle = get_colour(index) + opacity;
         context.fillRect(col, row, 1, 1);

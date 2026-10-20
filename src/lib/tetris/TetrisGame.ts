@@ -95,7 +95,8 @@ export class TetrisGame {
   }
 
   protected setActive(piece: PieceEnum): void {
-    if (piece == PieceEnum.X) throw new Error('Unable to set active piece as gotten invalid piece');
+    if ([PieceEnum._, PieceEnum.X].includes(piece))
+      throw new Error('Unable to set active piece as gotten invalid piece');
     this.active = new TetrisBoardPiece(INITIALX, INITIALY, piece, Rotation.spawn);
   }
 
@@ -165,7 +166,7 @@ export class TetrisGame {
       return;
     }
     this.held = this.mode === 'pure';
-    if (this.holdPiece === PieceEnum.X) {
+    if (this.holdPiece === PieceEnum._) {
       if (this.queue.length == 0) {
         this.setActive(this.active.type);
         return;
@@ -235,9 +236,9 @@ export class TetrisGame {
     this.totalPieceCount++;
 
     if (this.queue.length == 0) {
-      if (this.holdPiece != PieceEnum.X) {
+      if (this.holdPiece != PieceEnum._) {
         this.setActive(this.holdPiece);
-        this.holdPiece = PieceEnum.X;
+        this.holdPiece = PieceEnum._;
       } else if (this.mode === 'practice') {
         // no more pieces
         this.reset(this.softReset);
@@ -269,6 +270,11 @@ export class TetrisGame {
     this.reset();
     this.simulating = true;
     this.totalPieceCount = 0;
+
+    if (this.holdPiece == PieceEnum._) {
+      this.hold();
+    }
+
     for (const piece of this.operations) {
       if (this.active.type !== piece.type) {
         if (this.holdPiece !== piece.type) {

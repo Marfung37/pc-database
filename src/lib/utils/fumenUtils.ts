@@ -266,6 +266,7 @@ export function fumenCountPieces(fumen: Fumen): Record<string, number> {
 export function fumenClearLines(fumen: Fumen, lines: number[]): Fumen {
   const pages = decodeWrapper(fumen);
 
+  lines.sort();
   for (const page of pages) {
     const rows = page.field.str({ garbage: false }).split('\n');
     const height = rows.length;
