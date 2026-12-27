@@ -21,6 +21,15 @@ enum status {
   failed
 }
 
+enum pr_status {
+  pending
+  verifying
+  verified
+  failed
+  rejected
+  published
+}
+
 enum setup_type {
   regular
   qb
@@ -42,7 +51,7 @@ table setups {
   type              setup_type    [not null, default: 'regular', note: 'Type of setup for regular, qb, or oqb']
   fumen             text          [not null, note: 'Fumen of the setup']
   solve_pattern     text          [note: 'Extended pieces notation used for solving. NULL if internal node in oqb']
-  mirror            setupid       [note: 'References a setup_id for mirror setup']
+  mirror            setupid       [unique, note: 'References a setup_id for mirror setup']
   see               smallint      [not null, default: 7, note: 'Number of pieces that can be seen']
   hold              smallint      [not null, default: 1, note: 'Number of pieces that can be held']
   credit            text          [note: 'Credit for founder or innovator of setup']
@@ -161,7 +170,7 @@ table save_translations {
 
 table users {
   user_id          uuid         [primary key, default: `gen_random_uuid()`]
-  auth_id          uuid         [unique]
+  auth_id          uuid         [unique, not null]
   username         text         [unique, not null] // maybe should have credit reference this
   email            text         [unique, not null]
   editor           bool         [not null, default: false]
@@ -178,9 +187,26 @@ table auth.users {
   email             text [not null, unique]
 }
 
+// pr system for adding/modifying database
+table pull_requests {
+  pr_id                uuid         [primary key, default: `gen_random_uuid()`]
+  owner                uuid         [not null, ref: > users.user_id]
+  created_at           timestamptz  [not null, default: `now()`]
+  status               pr_status    [not null, default: "pending"]
+  verification_results jsonb
+}
+
+table pr_posts {
+  post_id          uuid         [primary key, default: `gen_random_uuid()`]
+  pr_id            uuid         [not null, ref: > pull_requests.pr_id]
+  user_id          uuid         [not null, ref: > users.user_id]
+  created_at       timestamptz  [default:  `now()`]
+  content          text         [not null]
+}
+
 Ref: statistics.setup_id > setups.setup_id        [delete: cascade, update: cascade]
 Ref: save_data.stat_id > statistics.stat_id       [delete: cascade, update: cascade]
-Ref: saves.save_id > save_data.save_id            [delete: cascade, update: cascade]
+Ref: saves.save_id < save_data.save_id            [delete: cascade, update: cascade]
 
 Ref: setup_variants.setup_id > setups.setup_id    [delete: cascade, update: cascade]
 Ref: setup_oqb_paths.setup_id > setups.setup_id   [delete: cascade, update: cascade]
@@ -195,5 +221,3 @@ Ref: set_tags.tag_id > tags.tag_id                [delete: cascade, update: casc
 Ref: save_translations.save_id > saves.save_id     [delete: cascade, update: cascade]
 Ref: setup_translations.setup_id > setups.setup_id [delete: cascade, update: cascade]
 Ref: set_translations.set_id > sets.set_id         [delete: cascade, update: cascade]
-
-Ref: "public"."statistics"."solve_percent" < "public"."statistics"."setup_id"
