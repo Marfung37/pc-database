@@ -6,10 +6,17 @@
 
 ### Terminology
 
-- Leftover - pieces from the bag from the previous PC. Ex: used TSZ to solve PCO and have ILJO on 2nd.
+- Leftover - pieces from the bag from the previous PC.
+  Ex: used TSZ to solve PCO and have ILJO on 2nd.
 - Build - pieces within the setup.
-- Cover Pattern - [extended pieces](https://github.com/Marfung37/ExtendedSfinderPieces) stating the when to build the setup. Ex: OQB may need S < Z for next step.
-- Solve Pattern - [extended pieces](https://github.com/Marfung37/ExtendedSfinderPieces) stating what pieces used to solve. This may be related to cover pattern if depends on pieces not placed.
+- Cover Pattern -
+  [extended pieces](https://github.com/Marfung37/ExtendedSfinderPieces)
+  stating the when to build the setup.
+  Ex: OQB may need S < Z for next step.
+- Solve Pattern -
+  [extended pieces](https://github.com/Marfung37/ExtendedSfinderPieces)
+  stating what pieces used to solve.
+  This may be related to cover pattern if depends on pieces not placed.
 
 ### Setup ID
 
@@ -19,18 +26,19 @@ Goals:
 - Representative of setup
 - Uniqueness
 
-The ID is a packed 48 bit hexstring, contents in the following table. The pieces are intended to be order by TILJSZO.
+The ID is a packed 48 bit hexstring, contents in the following table.
+The pieces are intended to be order by TILJSZO.
 
-| 4b        | 1b  | 3b              | 7b              | 4b                   | 1b          | 14b          | 4b         | 2b                 | 8b        |
-| --------- | --- | --------------- | --------------- | -------------------- | ----------- | ------------ | ---------- | ------------------ | --------- |
-| PC Number | OQB | Duplicate Piece | Leftover Pieces | Pieces Left to Solve | 4 Duplicate | Piece Counts | Fumen Hash | Cover Pattern Hash | Unique ID |
+| 4b        | 3b              | 7b              | 1b  | 4b                   | 1b          | 14b          | 4b         | 2b                 | 8b        |
+| --------- | --------------- | --------------- | --- | -------------------- | ----------- | ------------ | ---------- | ------------------ | --------- |
+| PC Number | Duplicate Piece | Leftover Pieces | OQB | Pieces Left to Solve | 4 Duplicate | Piece Counts | Fumen Hash | Cover Pattern Hash | Unique ID |
 
 The leading values determines the order and grouping of setups by the ID with larger is later.
 
 - PC Number - takes values 1-9 for 1st to 9th PC. This also allows ease to determine what PC the setup is from the ID.
-- OQB - flag whether the setup is oqb. This puts oqb setups after the non-oqb setups and groups them together.
 - Duplicate Piece - maps the duplicate leftover piece to a number. To have O later, O -> 7, T -> 1, and no duplicate -> 0. This puts the non duplicate leftover before the duplicates.
 - Leftover Pieces - inverted bit map whether each piece is in the leftover. To have O later, T -> 1st bit unset and O -> 7th bit unset. This puts the leftover following TILJSZO order.
+- OQB - flag whether the setup is oqb. This puts oqb setups after the non-oqb setups and groups them together.
 - Pieces Left to Solve - 10 - number of build pieces. This puts more pieces earlier and less pieces later.
 - 4 Duplicate - flag whether there's 4 duplicate piece in the build, which only only occur in 5th or 7th PC. In addition, it's not possible for 4 duplicate piece and 3 duplicate of another, so the piece with 3 duplicate in Piece Counts with this flag set actually has 4 of that piece.
 - Piece Counts - inverted count for 2 bits for each piece ordered TILJSZO to have O later. This puts the build following TILJSZO order.
@@ -100,7 +108,7 @@ Example Setup ID: the following data
 | PC Number | OQB | Duplicate Piece | Leftover Pieces | Pieces Left to Solve | 4 Duplicate | Piece Counts   | Fumen Hash | Cover Pattern Hash | Unique ID |
 | 0010      | 0   | 001             | 0011110         | 0111                 | 0           | 10101111111110 | 0100       | 01                 | 11111111  |
 
-Coverting to hex: `001000010011110011101010111111111001000111111111` -> `213ceaff91ff`
+Converting to hex: `001000010011110011101010111111111001000111111111` -> `213ceaff91ff`
 
 ### OQB
 
