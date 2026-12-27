@@ -79,7 +79,7 @@
   <h3 class="py-1 text-xl">Specification</h3>
 
   <div class="flex place-content-center pb-2">
-    <img src="/database/setupid.png" alt="Setup ID Diagram" />
+    <img src="/database/setupid.svg" alt="Setup ID Diagram" />
   </div>
 
   <p>The ID is a packed 48 bit hex string. Ex: <code class="inline">25b2eefaccff</code></p>
