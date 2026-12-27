@@ -42,6 +42,11 @@
         <li class="md:mx-2"><a href={resolve('/database')}>{m.nav_database()}</a></li>
         <li class="md:mx-2"><a href={resolve('/lookup')}>{m.nav_lookup()}</a></li>
         <li class="md:mx-2"><a href={resolve('/about')}>{m.nav_about()}</a></li>
+        {#if !session}
+          <li class="md:mx-2"><a href={resolve('/login')}>{m.nav_login()}</a></li>
+        {:else}
+          <li class="md:mx-2"><a href={resolve('/account')}>{m.nav_profile()}</a></li>
+        {/if}
         <li class="md:mx-2"><LocaleSwitcher /></li>
       </ul>
       <div class="menu menu-horizontal flex items-center px-1 text-lg font-bold sm:hidden">
@@ -71,6 +76,11 @@
             <li><a href={resolve('/database')}>{m.nav_database()}</a></li>
             <li><a href={resolve('/lookup')}>{m.nav_lookup()}</a></li>
             <li><a href={resolve('/about')}>{m.nav_about()}</a></li>
+            {#if !session}
+              <li><a href={resolve('/login')}>{m.nav_login()}</a></li>
+            {:else}
+              <li><a href={resolve('/account')}>{m.nav_profile()}</a></li>
+            {/if}
             <li><LocaleSwitcher /></li>
           </ul>
         </div>
