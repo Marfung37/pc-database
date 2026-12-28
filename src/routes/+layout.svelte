@@ -7,13 +7,12 @@
   import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
   import { Toaster } from 'svelte-sonner';
 
-  export let data;
+  let { data, children } = $props();
 
-  let { supabase, session } = data;
-  $: ({ supabase, session } = data);
+  let { supabase, session } = $derived(data);
 
   onMount(() => {
-    const { data } = supabase.auth.onAuthStateChange((event, newSession) => {
+    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
       if (newSession?.expires_at !== session?.expires_at) {
         invalidate('supabase:auth');
       }
@@ -80,6 +79,6 @@
   </div>
 
   <div class="flex-1">
-    <slot />
+    {@render children?.()}
   </div>
 </div>

@@ -14,21 +14,23 @@
   import type { Fumen, Mino } from '$lib/types';
   import { toast } from 'svelte-sonner';
 
-  export let data;
+  let { data } = $props();
 
-  let gameCtn: HTMLDivElement;
-  let boardCanvas: HTMLCanvasElement, queueCanvas: HTMLCanvasElement, holdCanvas: HTMLCanvasElement;
-  let patternsText = '';
-  let game: TetrisSetupQuiz;
+  let gameCtn = $state<HTMLDivElement>();
+  let boardCanvas = $state<HTMLCanvasElement>();
+  let queueCanvas = $state<HTMLCanvasElement>();
+  let holdCanvas = $state<HTMLCanvasElement>();
+  let game = $state<TetrisSetupQuiz>();
+  let patternsText = $state('');
   let actions: SvelteSet<Action> = new SvelteSet<Action>();
-  let showSettings: boolean = false;
-  let currMode: SetupQuizMode = 'practice';
+  let showSettings: boolean = $state(false);
+  let currMode: SetupQuizMode = $state('practice');
 
-  let errorMessage = '';
+  let errorMessage = $state('');
 
-  let quizAllowSolve = false;
+  let quizAllowSolve = $state(false);
 
-  let showAnswer = false;
+  let showAnswer = $state(false);
 
   const modesTips: { mode: SetupQuizMode; tooltip: string }[] = [
     { mode: 'pure', tooltip: 'Pure is normal Tetris without undos' },
@@ -36,13 +38,14 @@
     { mode: 'setup quiz', tooltip: 'Setup quiz requires building the correct setup for the queue' }
   ];
 
-  const presets = data.presets;
+  const { presets } = $derived(data);
 
   const CELL_SIZE = 24;
 
   onMount(() => {
     let oldKeybinds = keybinds.load();
     if (Object.keys(oldKeybinds).length !== 0) keybinds.reset(oldKeybinds);
+    if (!gameCtn || !boardCanvas || !queueCanvas || !holdCanvas) return;
 
     boardCanvas.width = PCSIZE * CELL_SIZE;
     boardCanvas.height = BOARDHEIGHT * CELL_SIZE;
@@ -68,12 +71,13 @@
       console.error(e);
       game = new TetrisSetupQuiz();
     }
+    if (!game) return;
 
     game.loadHandling();
 
     let frame: DOMHighResTimeStamp;
     const loop = (timestamp: number) => {
-      game.tick(timestamp, actions);
+      game!.tick(timestamp, actions);
       let tmpActions = new SvelteSet<Action>();
       if (actions.has('left')) tmpActions.add('left');
       if (actions.has('right')) tmpActions.add('right');
@@ -82,9 +86,9 @@
 
       handleEvents();
 
-      drawGame(boardCtx, game);
-      drawQueue(queueCtx, game.queue);
-      drawHold(holdCtx, game.holdPiece);
+      drawGame(boardCtx, game!);
+      drawQueue(queueCtx, game!.queue);
+      drawHold(holdCtx, game!.holdPiece);
       frame = requestAnimationFrame(loop);
     };
 
@@ -108,7 +112,7 @@
 
   function handleGenerate() {
     try {
-      game.setPractice(patternsText);
+      game!.setPractice(patternsText);
     } catch (e) {
       toast.error('Invalid pattern for queue: ' + (e as Error).message);
       console.error(e);
@@ -116,7 +120,7 @@
   }
 
   function handleEvents() {
-    for (let event of game.pendingEvents) {
+    for (let event of game!.pendingEvents) {
       switch (event) {
         case 'correct':
           showAnswer = false;
@@ -130,11 +134,11 @@
           break;
       }
     }
-    game.pendingEvents = [];
+    game!.pendingEvents = [];
 
     // set mode back to game
-    game.mode = currMode;
-    game.allowSolving = quizAllowSolve;
+    game!.mode = currMode;
+    game!.allowSolving = quizAllowSolve;
   }
 
   function drawGame(context: CanvasRenderingContext2D, game: TetrisSetupQuiz) {
@@ -297,7 +301,7 @@
         const parsedData = JSON.parse(jsonString);
 
         currMode = 'setup quiz';
-        game.getSetupData(parsedData.setups, parsedData.tree, parsedData.pattern);
+        game!.getSetupData(parsedData.setups, parsedData.tree, parsedData.pattern);
         patternsText = parsedData.pattern;
       } catch (err) {
         console.error(err);
@@ -318,7 +322,7 @@
       const parsedData = result.data?.coverSet;
 
       currMode = 'setup quiz';
-      game.getSetupData(parsedData.setups, parsedData.tree, parsedData.pattern);
+      game!.getSetupData(parsedData.setups, parsedData.tree, parsedData.pattern);
       patternsText = parsedData.pattern;
     };
   };
@@ -335,8 +339,8 @@
       <div
         bind:this={gameCtn}
         class="game-container flex items-start p-4"
-        on:keydown={handleKeyDown}
-        on:keyup={handleKeyUp}
+        onkeydown={handleKeyDown}
+        onkeyup={handleKeyUp}
         tabindex="0"
         aria-label="Tetris game"
         role="button"
@@ -352,7 +356,7 @@
           </div>
           <button
             class="btn bg-base-300 border-base-content"
-            on:click={() => (showAnswer = !showAnswer)}
+            onclick={() => (showAnswer = !showAnswer)}
           >
             Show Answer
           </button>
@@ -368,11 +372,11 @@
         </a>
       </label>
       <textarea id="pattern" class="bg-base-300" bind:value={patternsText}></textarea>
-      <button class="btn bg-base-300 border-base-content" on:click={handleGenerate}>
+      <button class="btn bg-base-300 border-base-content" onclick={handleGenerate}>
         Generate
       </button>
 
-      <button class="btn bg-base-300 border-base-content" on:click={() => (showSettings = true)}>
+      <button class="btn bg-base-300 border-base-content" onclick={() => (showSettings = true)}>
         Show Settings
       </button>
 
@@ -381,7 +385,7 @@
           type="file"
           id="json-file"
           accept=".json"
-          on:change={handleFileChange}
+          onchange={handleFileChange}
           class="hidden"
         />
 
@@ -412,7 +416,7 @@
       </div>
 
       <h3 class="text-xl">Presets</h3>
-      <form method="POST" action="?/quizPreset" use:enhance={handlePreset}>
+      <form method="POST" action="?/quizPreset" {@attach enhance(handlePreset)}>
         <select class="bg-base-300" name="preset">
           {#each presets as preset (preset.name)}
             <option value={preset.filename}>{preset.name}</option>
@@ -432,14 +436,15 @@
     <div
       id="settings-modal"
       class="fixed top-0 left-0 z-99 flex h-full w-full items-center justify-center bg-gray-400/50"
-      on:click|self={() => {
+      onclick={(event) => {
+        if (event.target !== event.currentTarget) return;
         showSettings = false;
-        game.saveHandling();
+        game!.saveHandling();
       }}
       role="button"
       aria-label="Close keybind dialog"
       tabindex="0"
-      on:keydown={(e: KeyboardEvent) => {
+      onkeydown={(e: KeyboardEvent) => {
         if (e.key === 'Enter' || e.key === ' ') showSettings = false;
       }}
     >
@@ -455,8 +460,10 @@
                     <input
                       class="text-sm caret-transparent disabled:cursor-not-allowed bg-base-300 disabled:bg-neutral/50 disabled:text-neutral-content"
                       value={key}
-                      on:keydown|preventDefault|stopPropagation={(e) => {
-                        keybinds.set(action as Action, e.code);
+                      onkeydown={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        keybinds.set(action as Action, (event as KeyboardEvent).code);
                         keybinds.save();
                       }}
                       readonly
@@ -480,9 +487,9 @@
                   id={tuning}
                   type="number"
                   value={game.handling[tuning]}
-                  on:change={(e) => {
-                    game.handling[tuning] = Number((e.target as HTMLInputElement).value);
-                    game.saveHandling();
+                  onchange={(e) => {
+                    game!.handling[tuning] = Number((e.target as HTMLInputElement).value);
+                    game!.saveHandling();
                     toast.success(tuning + ' changed!');
                   }}
                 />
