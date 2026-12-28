@@ -5,7 +5,7 @@
   import { getHeight } from '$lib/utils/fumenUtils';
   import type { Fumen } from '$lib/types';
   import { type Page, type Mino, decoder } from 'tetris-fumen';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
 
   let {
     fumen,
@@ -189,6 +189,7 @@
           if (cell.t === 2 || (cell.t === 1 && displayLineClear)) {
             if (have3dHighlight)
               draw3dHighlight(col, row, FourPalette.highlight[piece as MinoType]);
+
             drawMinoRect(col, row, FourPalette.clear[piece as MinoType]);
           } else if (cell.t === 1) {
             if (have3dHighlight)
@@ -325,12 +326,12 @@
 
     var combinedBoardStats: BoardStats = {
       board: pageToBoard(fumenPage),
-      tileSize: tileSize,
+      tileSize,
       style: 'four',
       lockFlag: false,
       grid: {
-        fillStyle: fillStyle, //turn to BGColor
-        strokeStyle: strokeStyle //turn to gridColor
+        fillStyle, //turn to BGColor
+        strokeStyle //turn to gridColor
       }
     };
 

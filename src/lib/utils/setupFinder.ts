@@ -3,7 +3,7 @@ import { PCNUM2LONUM } from '$lib/utils/formulas';
 import { sortQueue } from '$lib/utils/queueUtils';
 import { piecesContains } from '$lib/utils/piecesUtils';
 import { supabase } from '$lib/supabaseClient';
-import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$env/static/public';
+import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$app/env/public';
 
 // Helper function remains necessary for counting characters
 function getCharCounts(str: string): Map<string, number> {
