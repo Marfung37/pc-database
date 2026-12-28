@@ -3,12 +3,19 @@
   import { m } from '$lib/paraglide/messages.js';
   import type { SetupID, Kicktable, HoldType } from '$lib/types';
 
-  export let setupid: SetupID;
-  export let kicktable: Kicktable = PUBLIC_DEFAULT_KICKTABLE as Kicktable;
-  export let holdtype: HoldType = PUBLIC_DEFAULT_HOLDTYPE as HoldType;
-  export let level: number = 4;
+  let {
+    setupid,
+    kicktable = PUBLIC_DEFAULT_KICKTABLE as Kicktable,
+    holdtype = PUBLIC_DEFAULT_HOLDTYPE as HoldType,
+    level = 4
+  }: {
+    setupid: SetupID;
+    kicktable?: Kicktable;
+    holdtype?: HoldType;
+    level?: number;
+  } = $props();
 
-  let downloading = false;
+  let downloading = $state(false);
 
   function generatePathFilename(setupid: SetupID, kicktable: Kicktable, holdtype: HoldType) {
     return `${setupid}-${kicktable}-${holdtype}.csv`;
@@ -57,6 +64,6 @@
   }
 </script>
 
-<button class="cursor-pointer" on:click={download} disabled={downloading}>
+<button class="cursor-pointer" onclick={download} disabled={downloading}>
   {downloading ? m.processing() : m.database_download_path_file()}
 </button>

@@ -7,18 +7,24 @@
   import { type Page, type Mino, decoder } from 'tetris-fumen';
   import { browser } from '$app/environment';
 
-  export let fumen: string;
-  export let clipboard: boolean = true;
-  export let minHeight: number = -1;
+  let {
+    fumen,
+    clipboard = true,
+    minHeight = -1
+  }: {
+    fumen: string;
+    clipboard?: boolean;
+    minHeight?: number;
+  } = $props();
 
-  let loading: boolean = true;
-  let error: string | null = null;
+  let loading: boolean = $state(true);
+  let error: string | null = $state(null);
 
-  let imageSrc: string[] | null = null;
-  let index: number = 0;
+  let imageSrc: string[] | null = $state(null);
+  let index: number = $state(0);
 
-  let showFeedback: boolean = false;
-  let feedbackMessage: string = '';
+  let showFeedback: boolean = $state(false);
+  let feedbackMessage: string = $state('');
 
   /**
    * Copies the fumen string to the user's clipboard.
@@ -388,7 +394,9 @@
     }
   }
 
-  $: if (browser && fumen) loadFumen();
+  $effect(() => {
+    if (browser && fumen) loadFumen();
+  });
 </script>
 
 <div class="group border-base-200 bg-base-200 relative h-auto w-full rounded-md border p-4">
@@ -408,7 +416,7 @@
       <button
         id="prev"
         class="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/20 p-2 text-white hover:cursor-pointer hover:bg-black/50"
-        on:click={() => index--}
+        onclick={() => index--}
       >
         &#10094;
       </button>
@@ -417,7 +425,7 @@
       <button
         id="next"
         class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/20 p-2 text-white hover:cursor-pointer hover:bg-black/50"
-        on:click={() => index++}
+        onclick={() => index++}
       >
         &#10095;
       </button>
@@ -425,21 +433,24 @@
 
     {#if clipboard}
       <div
-        class={'transparent absolute top-[10px] right-[10px] z-20 rounded-md opacity-0 transition-opacity duration-300 group-hover:opacity-100 ' +
-          (showFeedback ? 'bg-base-300' : '')}
-        class:border={showFeedback}
+        class={[
+          'transparent absolute top-[10px] right-[10px] z-20 rounded-md opacity-0 transition-opacity duration-300 group-hover:opacity-100',
+          { 'bg-base-300 border': showFeedback }
+        ]}
       >
         <div class="flex justify-end">
           {#if showFeedback}
-            <span class="h-full p-2" class:show={showFeedback}>
+            <span class="h-full p-2">
               {feedbackMessage}
             </span>
           {/if}
 
           <button
-            class="bg-base-300 cursor-pointer rounded-md border p-2 opacity-50 hover:opacity-80"
-            class:border={!showFeedback}
-            on:click={copyContent}
+            class={[
+              'bg-base-300 cursor-pointer rounded-md border p-2 opacity-50 hover:opacity-80',
+              { border: !showFeedback }
+            ]}
+            onclick={copyContent}
           >
             {#if showFeedback}
               <ClipboardCheck class="text-base-content" />

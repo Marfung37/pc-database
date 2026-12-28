@@ -218,7 +218,9 @@
   <p>
     {m.about_website_section_one()}<a
       href={resolve('/lookup')}
-      class="text-blue-500 hover:text-blue-900">{m.about_website_lookup_link()}</a
-    >{m.about_website_section_two()}
+      class="text-blue-500 hover:text-blue-900"
+    >
+      {m.about_website_lookup_link()}
+    </a>{m.about_website_section_two()}
   </p>
 </div>

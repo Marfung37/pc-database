@@ -1,9 +1,20 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import FumenRender from '$lib/components/FumenRender.svelte';
+  import type { SetupID, Fumen, SetupType } from '$lib/types';
   import { Split, ArrowRight } from '@lucide/svelte';
 
-  let { setup_id, fumen, solve_percent, type } = $props();
+  let {
+    setup_id,
+    fumen,
+    solve_percent,
+    type
+  }: {
+    setup_id: SetupID;
+    fumen: Fumen;
+    solve_percent: number;
+    type: SetupType;
+  } = $props();
 </script>
 
 <div class="card flex flex-col">

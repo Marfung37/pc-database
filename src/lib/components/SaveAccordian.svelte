@@ -7,25 +7,35 @@
   import { m } from '$lib/paraglide/messages.js';
   import { toast } from 'svelte-sonner';
 
-  export let save: Database['public']['CompositeTypes']['setup_saves_data'];
-  export let isOpen = false;
+  let {
+    save,
+    isOpen = false
+  }: {
+    save: Database['public']['CompositeTypes']['setup_saves_data'];
+    isOpen?: boolean;
+  } = $props();
 
   // TODO: handle priority percent
-  let header = `${save.name ?? save.save}: `;
-  if (save.save_percent !== null && save.save_fraction !== null) {
-    const fraction = save.save_fraction as Fraction;
-    const fractionStr = new Fraction(fraction.numerator, fraction.denominator).toString();
-    header += `${save.save_percent?.toFixed(2)}% (${fractionStr})`;
-  } else if (save.priority_save_fraction !== null) {
-    header += (save.priority_save_fraction as Fraction[])
-      .map(
-        (f) =>
-          `${((f.numerator / f.denominator) * 100).toFixed(2)}% (${new Fraction(f.numerator, f.denominator).toString()})`
-      )
-      .join(', ');
-  }
+  let header = $derived.by(() => {
+    let result = `${save.name ?? save.save}: `;
+    if (save.save_percent !== null && save.save_fraction !== null) {
+      const fraction = save.save_fraction as Fraction;
+      const fractionStr = new Fraction(fraction.numerator, fraction.denominator).toString();
+      result += `${save.save_percent?.toFixed(2)}% (${fractionStr})`;
+    } else if (save.priority_save_fraction !== null) {
+      result += (save.priority_save_fraction as Fraction[])
+        .map(
+          (f) =>
+            `${((f.numerator / f.denominator) * 100).toFixed(2)}% (${new Fraction(f.numerator, f.denominator).toString()})`
+        )
+        .join(', ');
+    }
+    return result;
+  });
 
-  isOpen = save.minimal_solves ? false : isOpen;
+  $effect(() => {
+    isOpen = save.minimal_solves ? false : isOpen;
+  });
 
   /**
    * Copies the fumen string to the user's clipboard.
@@ -60,11 +70,13 @@
          {save.minimal_solves
       ? 'hover:bg-base-300/70 cursor-pointer'
       : ''} focus:ring-opacity-50 focus:ring-base-content focus:ring-2 focus:outline-none"
-    on:click={() => (isOpen = !isOpen)}
+    onclick={() => (isOpen = !isOpen)}
   >
     {header}
     {#if save.minimal_solves}
-      <span class="transform text-2xl transition-transform duration-300" class:rotate-180={isOpen}>
+      <span
+        class={['transform text-2xl transition-transform duration-300', { 'rotate-180': isOpen }]}
+      >
         {isOpen ? '−' : '+'}
       </span>
     {/if}
@@ -73,7 +85,7 @@
     <div class="bg-base-300 flex flex-col gap-2 p-4 {isOpen ? 'block' : 'hidden'}">
       <button
         class="text-info hover:text-info/70 text-left text-2xl hover:cursor-pointer"
-        on:click={copyContent}
+        onclick={copyContent}
       >
         {m.copy_minimal()}
       </button>

@@ -352,24 +352,29 @@
           </div>
           <button
             class="btn bg-base-300 border-base-content"
-            on:click={() => (showAnswer = !showAnswer)}>Show Answer</button
+            on:click={() => (showAnswer = !showAnswer)}
           >
+            Show Answer
+          </button>
         </div>
       </div>
 
-      <label for="pattern"
-        >Pattern for Queue <a
+      <label for="pattern">
+        Pattern for Queue <a
           class="font-bold text-blue-500"
-          href="https://github.com/Marfung37/ExtendedSfinderPieces">?</a
-        ></label
-      >
+          href="https://github.com/Marfung37/ExtendedSfinderPieces"
+        >
+          ?
+        </a>
+      </label>
       <textarea id="pattern" class="bg-base-300" bind:value={patternsText}></textarea>
-      <button class="btn bg-base-300 border-base-content" on:click={handleGenerate}>Generate</button
-      >
+      <button class="btn bg-base-300 border-base-content" on:click={handleGenerate}>
+        Generate
+      </button>
 
-      <button class="btn bg-base-300 border-base-content" on:click={() => (showSettings = true)}
-        >Show Settings</button
-      >
+      <button class="btn bg-base-300 border-base-content" on:click={() => (showSettings = true)}>
+        Show Settings
+      </button>
 
       <div class="upload-container">
         <input

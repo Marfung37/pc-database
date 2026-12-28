@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import type { SetupData, SetupID } from '$lib/types';
+  import type { Queue, SetupData, SetupID } from '$lib/types';
   import { Fraction } from '$lib/saves/fraction';
   import { m } from '$lib/paraglide/messages.js';
   import FumenRender from '$lib/components/FumenRender.svelte';
@@ -8,10 +8,17 @@
   import CopyButton from '$lib/components/CopyButton.svelte';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
-  export let setup: SetupData;
-  export let submittedQueue;
-  export let next = true;
-  const oqb = setup.type === 'oqb';
+  let {
+    setup,
+    submittedQueue,
+    next = true
+  }: {
+    setup: SetupData;
+    submittedQueue: Queue;
+    next?: boolean;
+  } = $props();
+
+  const oqb = $derived(setup.type === 'oqb');
 </script>
 
 <div class="bg-base-300 flex min-h-60 w-full rounded-3xl shadow-lg">
@@ -47,7 +54,7 @@
       >
         {#each setup.saves as save (save.save)}
           {#if save.save_fraction !== null && save.save_percent !== null}
-            {@const fraction = save.save_fraction as Fraction}
+            {const fraction = $derived(save.save_fraction as Fraction)}
             <p>
               {save.name ?? save.save}: {save.save_percent.toFixed(2)}% ({fraction.numerator}/{fraction.denominator})
             </p>
@@ -55,8 +62,10 @@
             <div>
               <p>{m.database_priority_saves()}</p>
               {#each save.priority_save_percent as save_percent, index (index)}
-                {@const save_fraction = save.priority_save_fraction[index] as Fraction}
-                {@const description = save.name?.split(', ')[index] ?? save.save!.split(',')[index]}
+                {const save_fraction = $derived(save.priority_save_fraction[index] as Fraction)}
+                {const description = $derived(
+                  save.name?.split(', ')[index] ?? save.save!.split(',')[index]
+                )}
                 <p class="pl-2">
                   {description}: {save_percent.toFixed(2)}% ({save_fraction.numerator}/{save_fraction.denominator})
                 </p>

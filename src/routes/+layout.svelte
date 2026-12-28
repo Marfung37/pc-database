@@ -33,9 +33,9 @@
 <div class="flex h-screen flex-col">
   <div class="navbar bg-base-100 container mx-auto">
     <div class="flex flex-1 items-center">
-      <a class="btn btn-ghost hover:bg-base-content/10 text-xl normal-case" href={resolve('/')}
-        >{m.website_name()}</a
-      >
+      <a class="btn btn-ghost hover:bg-base-content/10 text-xl normal-case" href={resolve('/')}>
+        {m.website_name()}
+      </a>
     </div>
     <div class="flex-none">
       <ul class="menu menu-horizontal hidden px-1 text-lg font-bold sm:flex sm:items-center">
@@ -55,13 +55,14 @@
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              ><path
+            >
+              <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
                 d="M4 6h16M4 12h16M4 18h7"
-              /></svg
-            >
+              />
+            </svg>
           </label>
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <ul

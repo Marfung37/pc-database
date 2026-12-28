@@ -18,7 +18,7 @@
   };
 
   // Get the currently active locale for the dropdown's default selection
-  let currentLocale = getLocale();
+  let currentLocale = $state(getLocale());
 
   // Function to handle locale change
   function handleLocaleChange(event: Event) {
@@ -35,7 +35,7 @@
   <label for="locale-select" class="sr-only">Select Language</label>
   <select
     id="locale-select"
-    on:change={handleLocaleChange}
+    onchange={handleLocaleChange}
     bind:value={currentLocale}
     class="focus:shadow-outline bg-base-300 block w-full appearance-none rounded border border-gray-300 px-4 py-2 pr-8 leading-tight shadow hover:border-gray-400 focus:outline-none"
   >
