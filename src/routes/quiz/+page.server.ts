@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { formAction } from '$lib/server/forms';
+import { formAction } from '#lib/server/forms.ts';
 import { z } from 'zod';
 import type { Actions, PageServerLoad } from './$types';
 

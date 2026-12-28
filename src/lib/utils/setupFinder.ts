@@ -1,8 +1,8 @@
-import type { Result, Kicktable, Queue, SetupID, HoldType, SetupData } from '$lib/types';
-import { PCNUM2LONUM } from '$lib/utils/formulas';
-import { sortQueue } from '$lib/utils/queueUtils';
-import { piecesContains } from '$lib/utils/piecesUtils';
-import { supabase } from '$lib/supabaseClient';
+import type { Result, Kicktable, Queue, SetupID, HoldType, SetupData } from '#lib/types.ts';
+import { PCNUM2LONUM } from '#lib/utils/formulas.ts';
+import { sortQueue } from '#lib/utils/queueUtils.ts';
+import { piecesContains } from '#lib/utils/piecesUtils.ts';
+import { supabase } from '#lib/supabaseClient.ts';
 import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$app/env/public';
 
 // Helper function remains necessary for counting characters

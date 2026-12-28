@@ -1,11 +1,11 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import type { Queue, SetupData, SetupID } from '$lib/types';
-  import { Fraction } from '$lib/saves/fraction';
-  import { m } from '$lib/paraglide/messages.js';
-  import FumenRender from '$lib/components/FumenRender.svelte';
-  import PathDownload from '$lib/components/PathDownload.svelte';
-  import CopyButton from '$lib/components/CopyButton.svelte';
+  import type { Queue, SetupData, SetupID } from '#lib/types.ts';
+  import { Fraction } from '#lib/saves/fraction.ts';
+  import { m } from '#lib/paraglide/messages.js';
+  import FumenRender from '#lib/components/FumenRender.svelte';
+  import PathDownload from '#lib/components/PathDownload.svelte';
+  import CopyButton from '#lib/components/CopyButton.svelte';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
   let {

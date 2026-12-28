@@ -1,9 +1,9 @@
 <script lang="ts">
   import { Clipboard, ClipboardCheck } from '@lucide/svelte';
-  import { m } from '$lib/paraglide/messages.js';
-  import { PCSIZE, BOARDHEIGHT } from '$lib/constants';
-  import { getHeight } from '$lib/utils/fumenUtils';
-  import type { Fumen } from '$lib/types';
+  import { m } from '#lib/paraglide/messages.js';
+  import { PCSIZE, BOARDHEIGHT } from '#lib/constants.ts';
+  import { getHeight } from '#lib/utils/fumenUtils.ts';
+  import type { Fumen } from '#lib/types.ts';
   import { type Page, type Mino, decoder } from 'tetris-fumen';
   import { browser } from '$app/env';
 

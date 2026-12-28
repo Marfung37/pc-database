@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { m } from '$lib/paraglide/messages.js';
-  import FumenRender from '$lib/components/FumenRender.svelte';
-  import ComponentText from '$lib/components/ComponentText.svelte';
+  import { m } from '#lib/paraglide/messages.js';
+  import FumenRender from '#lib/components/FumenRender.svelte';
+  import ComponentText from '#lib/components/ComponentText.svelte';
   import { ArrowDown, ArrowRight, Square, SquareX } from '@lucide/svelte';
 
   const iconProps = {

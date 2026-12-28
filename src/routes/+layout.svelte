@@ -1,10 +1,10 @@
 <script lang="ts">
   import '../app.css';
   import { resolve } from '$app/paths';
-  import { m } from '$lib/paraglide/messages.js';
+  import { m } from '#lib/paraglide/messages.js';
   import { invalidate } from '$app/navigation';
   import { onMount } from 'svelte';
-  import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
+  import LocaleSwitcher from '#lib/components/LocaleSwitcher.svelte';
   import { Toaster } from 'svelte-sonner';
 
   let { data, children } = $props();

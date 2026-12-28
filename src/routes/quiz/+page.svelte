@@ -2,16 +2,16 @@
   import type { SubmitFunction } from './$types';
   import { onMount } from 'svelte';
   import { enhance } from '$app/forms';
-  import { PCSIZE, BOARDHEIGHT } from '$lib/constants';
-  import { TetrisBoardPiece } from '$lib/tetris/TetrisBoardPiece';
-  import { get_colour, PieceEnum, Rotation } from '$lib/tetris/pieceData';
-  import { TetrisQueue } from '$lib/tetris/TetrisQueue';
-  import { TetrisBoard } from '$lib/tetris/TetrisBoard';
-  import { TetrisSetupQuiz, type SetupQuizMode } from '$lib/tetris/TetrisSetupQuiz';
-  import { decodeWrapper } from '$lib/utils/fumenUtils';
+  import { PCSIZE, BOARDHEIGHT } from '#lib/constants.ts';
+  import { TetrisBoardPiece } from '#lib/tetris/TetrisBoardPiece.ts';
+  import { get_colour, PieceEnum, Rotation } from '#lib/tetris/pieceData.ts';
+  import { TetrisQueue } from '#lib/tetris/TetrisQueue.ts';
+  import { TetrisBoard } from '#lib/tetris/TetrisBoard.ts';
+  import { TetrisSetupQuiz, type SetupQuizMode } from '#lib/tetris/TetrisSetupQuiz.ts';
+  import { decodeWrapper } from '#lib/utils/fumenUtils.ts';
   import { SvelteSet } from 'svelte/reactivity';
-  import { type Action, keybinds } from '$lib/tetris/Keybind';
-  import type { Fumen, Mino } from '$lib/types';
+  import { type Action, keybinds } from '#lib/tetris/Keybind.ts';
+  import type { Fumen, Mino } from '#lib/types.ts';
   import { toast } from 'svelte-sonner';
 
   let { data } = $props();

@@ -1,4 +1,4 @@
-import { PCSIZE } from '$lib/constants';
+import { PCSIZE } from '#lib/constants.ts';
 
 /**
  * Converts a given PC (Perfect Clear) number to the length of the leftover.

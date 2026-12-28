@@ -1,8 +1,8 @@
 import * as fs from 'fs';
 import * as csv from 'csv-parse/sync';
-import { PCNUM2LONUM, LONUM2BAGCOMP } from '$lib/utils/formulas';
-import { sortQueue } from '$lib/utils/queueUtils';
-import { fumenGetComments } from '$lib/utils/fumenUtils';
+import { PCNUM2LONUM, LONUM2BAGCOMP } from '#lib/utils/formulas.ts';
+import { sortQueue } from '#lib/utils/queueUtils.ts';
+import { fumenGetComments } from '#lib/utils/fumenUtils.ts';
 import {
   BAG,
   PCSIZE,
@@ -11,8 +11,8 @@ import {
   COLUMN_UNUSED_PIECES_DELIMITER,
   COLUMN_FUMENS,
   COLUMN_FUMENS_DELIMITER
-} from '$lib/constants';
-import type { Queue, Fumen } from '$lib/types';
+} from '#lib/constants.ts';
+import type { Queue, Fumen } from '#lib/types.ts';
 
 const REQUIRED_COLUMNS = new Set([COLUMN_QUEUE, COLUMN_UNUSED_PIECES, COLUMN_FUMENS]);
 

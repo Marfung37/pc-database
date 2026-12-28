@@ -1,7 +1,7 @@
 <script lang="ts">
   import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$app/env/public';
-  import { m } from '$lib/paraglide/messages.js';
-  import type { SetupID, Kicktable, HoldType } from '$lib/types';
+  import { m } from '#lib/paraglide/messages.js';
+  import type { SetupID, Kicktable, HoldType } from '#lib/types.ts';
 
   let {
     setupid,

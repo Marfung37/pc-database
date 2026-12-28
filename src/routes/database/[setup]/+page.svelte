@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { PageProps } from './$types';
   import { enhance, applyAction, type SubmitFunction } from '$app/forms';
-  import { m } from '$lib/paraglide/messages.js';
-  import SetupInfo from '$lib/components/SetupInfo.svelte';
-  import SaveAccordian from '$lib/components/SaveAccordian.svelte';
+  import { m } from '#lib/paraglide/messages.js';
+  import SetupInfo from '#lib/components/SetupInfo.svelte';
+  import SaveAccordian from '#lib/components/SaveAccordian.svelte';
 
   const { data, form }: PageProps = $props();
 

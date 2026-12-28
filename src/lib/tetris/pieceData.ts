@@ -1,4 +1,4 @@
-import type { Piece } from '$lib/types';
+import type { Piece } from '#lib/types.ts';
 
 // gotten from https://github.com/MonkieeBoi/pc/blob/main/js/tables.js
 const offsets: number[][][][] = [

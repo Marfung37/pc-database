@@ -1,7 +1,7 @@
 import { parsePattern, sfinderPieces } from './pieces';
 import { sortQueue, mirrorQueue } from './queueUtils';
-import { BAG } from '$lib/constants';
-import type { Queue } from '$lib/types';
+import { BAG } from '#lib/constants.ts';
+import type { Queue } from '#lib/types.ts';
 
 // match with TILJSZO in string is isn't beginning of a word (lowercase afterwards)
 const piecesRegex = new RegExp(`[${BAG}]+(?=[^a-z]|$)`, 'g');

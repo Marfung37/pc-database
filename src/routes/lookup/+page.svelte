@@ -1,9 +1,9 @@
 <script lang="ts">
   import type { PageProps, SubmitFunction } from './$types';
-  import type { Queue } from '$lib/types';
+  import type { Queue } from '#lib/types.ts';
   import { enhance, applyAction } from '$app/forms';
-  import { m } from '$lib/paraglide/messages.js';
-  import SetupInfo from '$lib/components/SetupInfo.svelte';
+  import { m } from '#lib/paraglide/messages.js';
+  import SetupInfo from '#lib/components/SetupInfo.svelte';
 
   const { form }: PageProps = $props();
 

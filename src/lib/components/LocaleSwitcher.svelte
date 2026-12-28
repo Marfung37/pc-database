@@ -6,7 +6,7 @@
     getLocale, // Get the current active locale
     locales, // Get an array of all available locales (e.g., ['en', 'de', 'fr'])
     setLocale // Function to change the locale
-  } from '$lib/paraglide/runtime'; // Adjust this path if your Paraglide output directory is different
+  } from '#lib/paraglide/runtime.js'; // Adjust this path if your Paraglide output directory is different
 
   // You might want a mapping for display names if your locale codes are not user-friendly
   const LOCALE_DISPLAY_NAMES: Record<string, string> = {

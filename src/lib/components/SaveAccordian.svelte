@@ -1,10 +1,10 @@
 <script lang="ts">
-  import FumenRender from '$lib/components/FumenRender.svelte';
-  import { Fraction } from '$lib/saves/fraction';
-  import { fumenSplit } from '$lib/utils/fumenUtils';
-  import type { Database } from '$lib/supabaseTypes';
-  import type { Fumen } from '$lib/types';
-  import { m } from '$lib/paraglide/messages.js';
+  import FumenRender from '#lib/components/FumenRender.svelte';
+  import { Fraction } from '#lib/saves/fraction.ts';
+  import { fumenSplit } from '#lib/utils/fumenUtils.ts';
+  import type { Database } from '#lib/supabaseTypes.ts';
+  import type { Fumen } from '#lib/types.ts';
+  import { m } from '#lib/paraglide/messages.js';
   import { toast } from 'svelte-sonner';
 
   let {

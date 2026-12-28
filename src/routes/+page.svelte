@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { m } from '$lib/paraglide/messages.js';
-  import Shortcut from '$lib/components/Shortcut.svelte';
+  import { m } from '#lib/paraglide/messages.js';
+  import Shortcut from '#lib/components/Shortcut.svelte';
   import { Database, Search, BookOpenCheck } from '@lucide/svelte';
 </script>
 

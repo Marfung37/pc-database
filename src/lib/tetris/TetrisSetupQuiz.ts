@@ -1,17 +1,17 @@
-import { TetrisGame, DEFAULT, type Event, type Mode } from '$lib/tetris/TetrisGame';
-import { TetrisBoardPiece } from '$lib/tetris/TetrisBoardPiece';
-import { BAG } from '$lib/constants';
+import { TetrisGame, DEFAULT, type Event, type Mode } from '#lib/tetris/TetrisGame.ts';
+import { TetrisBoardPiece } from '#lib/tetris/TetrisBoardPiece.ts';
+import { BAG } from '#lib/constants.ts';
 import {
   fumenCountFilledCells,
   isCongruentFumen,
   fumenSplit,
   fumenCountPieces,
   fumenClearLines
-} from '$lib/utils/fumenUtils';
+} from '#lib/utils/fumenUtils.ts';
 import type { Operation } from 'glue-fumen';
 import { glueFumen, unglueFumen } from 'glue-fumen';
-import { PieceEnum, Rotation } from '$lib/tetris/pieceData';
-import type { Fumen, Queue } from '$lib/types';
+import { PieceEnum, Rotation } from '#lib/tetris/pieceData.ts';
+import type { Fumen, Queue } from '#lib/types.ts';
 import { encoder, Field } from 'tetris-fumen';
 
 // TreeNode has keys of pieces and can be another node or index of array

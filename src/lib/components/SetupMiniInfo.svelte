@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import FumenRender from '$lib/components/FumenRender.svelte';
-  import type { SetupID, Fumen, SetupType } from '$lib/types';
+  import FumenRender from '#lib/components/FumenRender.svelte';
+  import type { SetupID, Fumen, SetupType } from '#lib/types.ts';
   import { Split, ArrowRight } from '@lucide/svelte';
 
   let {

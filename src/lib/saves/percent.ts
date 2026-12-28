@@ -1,7 +1,7 @@
 import { Parser as WantedSavesParser, evaluateAst, type AST } from './parser';
 import { SavesReader } from './savesReader';
 import { Fraction } from './fraction';
-import type { Queue } from '$lib/types';
+import type { Queue } from '#lib/types.ts';
 
 // Utility function: anyIndex
 export function anyIndex(seq: Iterable<boolean>): number {

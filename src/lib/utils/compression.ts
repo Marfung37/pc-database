@@ -3,7 +3,7 @@ import * as lzma from 'lzma-native';
 import { parse } from 'csv-parse/sync';
 import { stringify } from 'csv-stringify/sync';
 import { parsePattern, sfinderPieces } from './pieces';
-import type { SetupID, Kicktable, HoldType } from '$lib/types';
+import type { SetupID, Kicktable, HoldType } from '#lib/types.ts';
 
 export type Result<T> = Promise<{ data: T; error: null } | { data: null; error: Error }>;
 
