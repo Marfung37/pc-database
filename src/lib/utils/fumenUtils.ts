@@ -56,8 +56,8 @@ export function decodeWrapper(fumen: Fumen): Page[] {
   let pages: Page[];
   try {
     pages = decoder.decode(fumen);
-  } catch (_err) {
-    throw new Error(`Fumen ${fumen} could not be decoded`);
+  } catch (err) {
+    throw new Error(`Fumen ${fumen} could not be decoded`, { cause: err });
   }
 
   return pages;

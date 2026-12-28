@@ -25,8 +25,8 @@
     "migration": "DOTENV_CONFIG_PATH=./.env.local tsx -r dotenv/config utils/databaseMigration.ts"
   },
   "devDependencies": {
-    "@eslint/compat": "^1.4.1",
-    "@eslint/js": "^9.39.5",
+    "@eslint/compat": "^2.1.1",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@sveltejs/adapter-auto": "^10.0.0",
     "@sveltejs/adapter-vercel": "^7.0.5",
@@ -47,10 +47,10 @@
     "csv-writer": "^1.6.0",
     "daisyui": "^5.8.3",
     "dotenv": "^16.6.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-svelte": "^3.24.1",
-    "globals": "^16.5.0",
+    "globals": "^17.15.1",
     "jsdom": "^26.1.0",
     "mdsvex": "^0.12.8",
     "mitata": "^1.0.34",
