@@ -28,10 +28,11 @@
     { id: 9, pc: '9th' }
   ];
 
-  const params = page.url.searchParams;
-  const pcNumber: number | null = $derived(
-    params.get('pc') !== null ? parseInt(params.get('pc')!) : null
-  );
+  const params = $derived(page.url.searchParams);
+  const pcNumber: number | null = $derived.by(() => {
+    const pc = params.get('pc');
+    return pc !== null ? parseInt(pc) : null;
+  });
   const leftover = $derived(params.get('leftover'));
 
   let loading = $state(false);
