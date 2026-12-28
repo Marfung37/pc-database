@@ -2,6 +2,7 @@
   import type { PageProps } from './$types';
   import { enhance, applyAction, type SubmitFunction } from '$app/forms';
   import { m } from '#lib/paraglide/messages.js';
+  import type { Queue } from '#lib/types.ts';
   import SetupInfo from '#lib/components/SetupInfo.svelte';
   import SaveAccordian from '#lib/components/SaveAccordian.svelte';
 
@@ -13,7 +14,7 @@
   let loading = $state(false);
 
   let queueValue: string = $state('');
-  let submittedQueue: string = $state('');
+  let submittedQueue: Queue = $state('' as Queue);
 
   function handleInput(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -51,14 +52,14 @@
 
 <div class="container mx-auto flex flex-col gap-2 p-2 pb-20 text-left">
   <h1 class="py-2 text-3xl">{m.database_current_setup()}</h1>
-  <SetupInfo {setup} submittedQueue={subbuild} />
+  <SetupInfo {setup} submittedQueue={subbuild as Queue} />
 
   {#if setup.solve_pattern}
     <form
       class="flex w-full items-center gap-2 whitespace-nowrap"
       method="post"
       action="?/savesPercent"
-      use:enhance={handleSaveSubmit}
+      {@attach enhance(handleSaveSubmit)}
     >
       <label for="wanted-save" class="block text-lg font-medium">
         {m.database_wanted_saves()}
@@ -115,7 +116,7 @@
       class="flex w-full whitespace-nowrap"
       method="POST"
       action="?/lookup"
-      use:enhance={handleSubmit}
+      {@attach enhance(handleSubmit)}
     >
       <div class="flex flex-wrap items-center gap-2">
         <label for="queue-text" class="block text-lg font-medium"> {m.database_queue()}: </label>

@@ -28,7 +28,7 @@
     { id: 9, pc: '9th' }
   ];
 
-  let params = $derived(page.url.searchParams);
+  const params = page.url.searchParams;
   const pcNumber: number | null = $derived(
     params.get('pc') !== null ? parseInt(params.get('pc')!) : null
   );
@@ -57,6 +57,8 @@
   });
 
   async function changePC(value: number) {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+    const params = new URLSearchParams(page.url.searchParams.toString());
     if (value == -1) {
       params.delete('pc');
     } else {
@@ -68,6 +70,8 @@
   }
 
   async function changeLeftover(value: string) {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+    const params = new URLSearchParams(page.url.searchParams.toString());
     if (value == 'All') {
       params.delete('leftover');
     } else {
@@ -152,7 +156,7 @@
       <form
         method="POST"
         action="?/loadMore"
-        use:enhance={() => {
+        {@attach enhance(() => {
           loading = true;
           return async ({ result }) => {
             if (result.type === 'success') {
@@ -167,7 +171,7 @@
             }
             loading = false;
           };
-        }}
+        })}
         class="w-full flex justify-center"
       >
         <input name="pc" value={pcNumber} type="hidden" />

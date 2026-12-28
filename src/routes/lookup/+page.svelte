@@ -57,7 +57,7 @@
     class="flex w-full whitespace-nowrap"
     method="POST"
     action="?/lookup"
-    use:enhance={handleSubmit}
+    {@attach enhance(handleSubmit)}
   >
     <div class="flex flex-wrap items-center gap-2">
       <div class="flex items-center justify-center gap-2">

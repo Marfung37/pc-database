@@ -4,8 +4,7 @@
     "allowSyntheticDefaultImports": true,
     "sourceMap": true,
     "strict": true,
-    "types": ["$app/types", "node"],
-    "typeRoots": ["./node_modules/@types"]
+    "types": ["$app/types", "node"]
   },
   "include": ["src", "vite.config.ts", "playwright.config.ts"]
   // Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
