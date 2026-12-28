@@ -21,6 +21,7 @@
   <div class="flex min-w-80 items-center justify-center p-4">
     <FumenRender {fumen} minHeight={4} />
   </div>
+
   <div class="relative flex justify-center items-center mx-4">
     {#if solve_percent}
       <p>{solve_percent.toFixed(2)}%</p>
@@ -35,7 +36,7 @@
     </div>
 
     <div class="setup-icons absolute right-0 flex gap-1">
-      <a class="btn" href={resolve(`/database/${setup_id}`)}><ArrowRight /></a>
+      <a class="btn" href={resolve(`database/${setup_id}`)}><ArrowRight /></a>
     </div>
   </div>
 </div>

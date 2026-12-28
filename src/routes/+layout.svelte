@@ -38,9 +38,12 @@
     </div>
     <div class="flex-none">
       <ul class="menu menu-horizontal hidden px-1 text-lg font-bold sm:flex sm:items-center">
-        <li class="md:mx-2"><a href={resolve('/database')}>{m.nav_database()}</a></li>
-        <li class="md:mx-2"><a href={resolve('/lookup')}>{m.nav_lookup()}</a></li>
-        <li class="md:mx-2"><a href={resolve('/about')}>{m.nav_about()}</a></li>
+        <li class="md:mx-2">
+          <a href={resolve('database')}>{m.nav_database()}</a>
+        </li>
+
+        <li class="md:mx-2"><a href={resolve('lookup')}>{m.nav_lookup()}</a></li>
+        <li class="md:mx-2"><a href={resolve('about')}>{m.nav_about()}</a></li>
         <li class="md:mx-2"><LocaleSwitcher /></li>
       </ul>
       <div class="menu menu-horizontal flex items-center px-1 text-lg font-bold sm:hidden">
@@ -60,7 +63,7 @@
                 stroke-linejoin="round"
                 stroke-width="2"
                 d="M4 6h16M4 12h16M4 18h7"
-              />
+              ></path>
             </svg>
           </label>
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -68,9 +71,12 @@
             tabindex="0"
             class="menu menu-lg dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 font-bold shadow-sm"
           >
-            <li><a href={resolve('/database')}>{m.nav_database()}</a></li>
-            <li><a href={resolve('/lookup')}>{m.nav_lookup()}</a></li>
-            <li><a href={resolve('/about')}>{m.nav_about()}</a></li>
+            <li>
+              <a href={resolve('database')}>{m.nav_database()}</a>
+            </li>
+
+            <li><a href={resolve('lookup')}>{m.nav_lookup()}</a></li>
+            <li><a href={resolve('about')}>{m.nav_about()}</a></li>
             <li><LocaleSwitcher /></li>
           </ul>
         </div>

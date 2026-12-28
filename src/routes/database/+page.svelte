@@ -63,7 +63,7 @@
       params.set('pc', String(value));
     }
 
-    await goto(resolve(`/database?${params.toString()}`));
+    await goto(resolve(`database?${params.toString()}`));
     await invalidate('setups');
   }
 
@@ -74,7 +74,7 @@
       params.set('leftover', value);
     }
 
-    await goto(resolve(`/database?${params.toString()}`));
+    await goto(resolve(`database?${params.toString()}`));
     await invalidate('setups');
   }
 </script>

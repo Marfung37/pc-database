@@ -81,7 +81,7 @@
       class="flex min-w-20 items-center justify-center rounded-r-3xl transition-colors duration-500 ease-in-out {oqb
         ? 'bg-base-200 hover:bg-base-100'
         : 'hover:bg-base-100'}"
-      href={resolve(`/database/${setup.setup_id + (oqb ? `+${submittedQueue}` : '')}`)}
+      href={resolve(`database/${setup.setup_id + (oqb ? `+${submittedQueue}` : '')}`)}
     >
       <ChevronRight size={32} />
     </a>

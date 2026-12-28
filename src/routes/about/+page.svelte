@@ -217,7 +217,7 @@
   <h2 class="py-2 text-2xl">{m.about_website_heading()}</h2>
   <p>
     {m.about_website_section_one()}<a
-      href={resolve('/lookup')}
+      href={resolve('lookup')}
       class="text-blue-500 hover:text-blue-900"
     >
       {m.about_website_lookup_link()}
