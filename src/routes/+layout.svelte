@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../app.css';
+  import '@twinkleplop/theme-github';
   import { resolve } from '$app/paths';
   import { m } from '#lib/paraglide/messages.js';
   import { invalidate } from '$app/navigation';

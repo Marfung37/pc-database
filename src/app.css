@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import './lib/styles/prism-one-light.css';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 @font-face {
@@ -101,4 +100,12 @@ button[disabled].authBtn::before {
 
 .mino {
   font-family: 'MinoFont';
+}
+
+/* Add background for github code blocks */
+pre.twinkleplop {
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--twp-background);
+  border-radius: 0.5rem;
 }
