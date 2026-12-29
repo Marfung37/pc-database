@@ -1,5 +1,5 @@
 import * as fs from 'fs';
-import * as csv from 'csv-parse/sync';
+import { parse } from 'csv-parse/sync';
 import { PCNUM2LONUM, LONUM2BAGCOMP } from '#lib/utils/formulas.ts';
 import { sortQueue } from '#lib/utils/queueUtils.ts';
 import { fumenGetComments } from '#lib/utils/fumenUtils.ts';
@@ -84,7 +84,7 @@ export class SavesReader {
     }
 
     const csvContent = fileData !== null ? fileData : fs.readFileSync(filepath!, 'utf-8');
-    const parsed = csv.parse(csvContent, {
+    const parsed = parse<Record<string, string>>(csvContent, {
       columns: true,
       skip_empty_lines: true
     });
