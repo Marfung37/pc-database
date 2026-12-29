@@ -2,15 +2,13 @@
   import { enhance, applyAction, type SubmitFunction } from '$app/forms';
   import { m } from '#lib/paraglide/messages.js';
 
-  export let data;
-  export let form;
+  let { data, form } = $props();
 
-  let { session, profile } = data;
-  $: ({ session, profile } = data);
+  let { session, profile } = $derived(data);
 
   let profileForm: HTMLFormElement;
-  let loading = false;
-  let username: string = profile?.username ?? '';
+  let loading = $state(false);
+  let username: string = $derived(profile?.username ?? '');
 
   const handleSubmit: SubmitFunction = () => {
     loading = true;
@@ -42,8 +40,8 @@
             class="space-y-6"
             method="POST"
             action="?/update"
-            use:enhance={handleSubmit}
             bind:this={profileForm}
+            {@attach enhance(handleSubmit)}
           >
             <div class="text-center">
               <h2 class="mt-6 text-3xl font-extrabold">{m.nav_profile()}</h2>
@@ -106,7 +104,7 @@
             </div>
           </form>
 
-          <form method="post" action="?/signout" use:enhance={handleSignOut}>
+          <form method="post" action="?/signout" {@attach enhance(handleSignOut)}>
             <div>
               <button
                 type="submit"

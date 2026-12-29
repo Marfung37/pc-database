@@ -1,11 +1,11 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import type { ActionData, SubmitFunction } from './$types.js';
+  import type { SubmitFunction } from './$types.js';
   import { m } from '#lib/paraglide/messages.js';
 
-  export let form: ActionData;
+  let { form } = $props();
 
-  let loading = false;
+  let loading = $state(false);
 
   const handleSubmit: SubmitFunction = () => {
     loading = true;
@@ -23,7 +23,7 @@
         <div
           class="w-full max-w-md min-w-xs space-y-8 rounded-lg bg-base-300 p-8 shadow-lg sm:min-w-md"
         >
-          <form class="space-y-6" method="POST" use:enhance={handleSubmit}>
+          <form class="space-y-6" method="POST" {@attach enhance(handleSubmit)}>
             <div class="text-center">
               <h2 class="mt-6 text-3xl font-extrabold">
                 {m.nav_login()}
