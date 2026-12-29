@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { m } from '$lib/paraglide/messages.js';
+import { m } from '#lib/paraglide/messages.js';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals: { getSafeSession } }) => {

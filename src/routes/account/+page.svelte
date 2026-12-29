@@ -1,8 +1,6 @@
-<!-- src/routes/account/+page.svelte -->
 <script lang="ts">
-  import { enhance, applyAction } from '$app/forms';
-  import type { SubmitFunction } from '@sveltejs/kit';
-  import { m } from '$lib/paraglide/messages.js';
+  import { enhance, applyAction, type SubmitFunction } from '$app/forms';
+  import { m } from '#lib/paraglide/messages.js';
 
   export let data;
   export let form;
@@ -30,6 +28,8 @@
     };
   };
 </script>
+
+<!-- src/routes/account/+page.svelte -->
 
 <div class="hero min-h-[60vh]">
   <div class="hero-content py-12 text-center">

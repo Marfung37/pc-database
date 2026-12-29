@@ -39,13 +39,17 @@
     </div>
     <div class="flex-none">
       <ul class="menu menu-horizontal hidden px-1 text-lg font-bold sm:flex sm:items-center">
-        <li class="md:mx-2"><a href={resolve('/database')}>{m.nav_database()}</a></li>
-        <li class="md:mx-2"><a href={resolve('/lookup')}>{m.nav_lookup()}</a></li>
-        <li class="md:mx-2"><a href={resolve('/about')}>{m.nav_about()}</a></li>
+        <li class="md:mx-2">
+          <a href={resolve('database')}>{m.nav_database()}</a>
+        </li>
+
+        <li class="md:mx-2"><a href={resolve('lookup')}>{m.nav_lookup()}</a></li>
+        <li class="md:mx-2"><a href={resolve('about')}>{m.nav_about()}</a></li>
+
         {#if !session}
-          <li class="md:mx-2"><a href={resolve('/login')}>{m.nav_login()}</a></li>
+          <li class="md:mx-2"><a href={resolve('login')}>{m.nav_login()}</a></li>
         {:else}
-          <li class="md:mx-2"><a href={resolve('/account')}>{m.nav_profile()}</a></li>
+          <li class="md:mx-2"><a href={resolve('account')}>{m.nav_profile()}</a></li>
         {/if}
         <li class="md:mx-2"><LocaleSwitcher /></li>
       </ul>
@@ -74,13 +78,17 @@
             tabindex="0"
             class="menu menu-lg dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 font-bold shadow-sm"
           >
-            <li><a href={resolve('/database')}>{m.nav_database()}</a></li>
-            <li><a href={resolve('/lookup')}>{m.nav_lookup()}</a></li>
-            <li><a href={resolve('/about')}>{m.nav_about()}</a></li>
+            <li>
+              <a href={resolve('database')}>{m.nav_database()}</a>
+            </li>
+
+            <li><a href={resolve('lookup')}>{m.nav_lookup()}</a></li>
+            <li><a href={resolve('about')}>{m.nav_about()}</a></li>
+
             {#if !session}
-              <li><a href={resolve('/login')}>{m.nav_login()}</a></li>
+              <li><a href={resolve('login')}>{m.nav_login()}</a></li>
             {:else}
-              <li><a href={resolve('/account')}>{m.nav_profile()}</a></li>
+              <li><a href={resolve('account')}>{m.nav_profile()}</a></li>
             {/if}
             <li><LocaleSwitcher /></li>
           </ul>
