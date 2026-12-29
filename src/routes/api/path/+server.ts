@@ -1,9 +1,9 @@
 import type { RequestHandler } from './$types';
 import { decompressPath, generateBucketPathFilename } from '#lib/utils/compression.ts';
-import { PATH_UPLOAD_BUCKET } from '$env/static/private';
-import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$env/static/public';
+import { PATH_UPLOAD_BUCKET } from '$app/env/private';
+import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$app/env/public';
 import { error } from '@sveltejs/kit';
-import { isSetupID } from '$lib/utils/id';
+import { isSetupID } from '#lib/utils/id.ts';
 import type { SetupID, Kicktable, HoldType } from '#lib/types.ts';
 
 export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
@@ -25,14 +25,13 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
     kicktable as Kicktable,
     holdtype as HoldType
   );
-
   const { data: fileExists, error: existError } = await supabase.storage
     .from(PATH_UPLOAD_BUCKET)
     .exists(bucketFilename);
 
   if (existError) {
-    console.error('Failed to determine existance of file:', existError);
-    throw error(500, 'Failed to determine existance of file');
+    console.error('Failed to determine existence of file:', existError);
+    throw error(500, 'Failed to determine existence of file');
   }
 
   if (!fileExists) {
@@ -44,8 +43,8 @@ export const GET: RequestHandler = async ({ url, locals: { supabase } }) => {
     .download(bucketFilename);
 
   if (downloadError) {
-    console.error('Failed to determine existance of file:', downloadError.message);
-    throw error(500, 'Failed to determine existance of file');
+    console.error('Failed to determine existence of file:', downloadError.message);
+    throw error(500, 'Failed to determine existence of file');
   }
 
   // decompress the file
