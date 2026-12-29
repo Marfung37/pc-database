@@ -1,6 +1,6 @@
-import type { Queue, SetupID, Fumen } from '$lib/types';
-import { PIECEVAL, BAG, PCSIZE } from '$lib/constants';
-import { decodeWrapper } from '$lib/utils/fumenUtils';
+import type { Queue, SetupID, Fumen } from '#lib/types.ts';
+import { PIECEVAL, BAG, PCSIZE } from '#lib/constants.ts';
+import { decodeWrapper } from '#lib/utils/fumenUtils.ts';
 
 const setupidRegex = new RegExp('^[1-9][0-9a-f]{11}$');
 const ID_BYTE_SIZE = 6;

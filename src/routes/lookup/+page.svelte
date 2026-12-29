@@ -1,8 +1,9 @@
 <script lang="ts">
   import type { PageProps, SubmitFunction } from './$types';
+  import type { Queue } from '#lib/types.ts';
   import { enhance, applyAction } from '$app/forms';
-  import { m } from '$lib/paraglide/messages.js';
-  import SetupInfo from '$lib/components/SetupInfo.svelte';
+  import { m } from '#lib/paraglide/messages.js';
+  import SetupInfo from '#lib/components/SetupInfo.svelte';
 
   const { form }: PageProps = $props();
 
@@ -21,7 +22,7 @@
   ];
 
   let queueValue: string = $state('');
-  let submittedQueue: string = $state('');
+  let submittedQueue: Queue = $state('' as Queue);
 
   $effect(() => {
     // Update the bound variable with the sanitized value
@@ -31,7 +32,7 @@
 
   const handleSubmit: SubmitFunction = ({ formData }) => {
     loading = true;
-    submittedQueue = formData.get('queue') as string;
+    submittedQueue = formData.get('queue') as Queue;
     return async ({ result }) => {
       loading = false;
       applyAction(result);
@@ -56,7 +57,7 @@
     class="flex w-full whitespace-nowrap"
     method="POST"
     action="?/lookup"
-    use:enhance={handleSubmit}
+    {@attach enhance(handleSubmit)}
   >
     <div class="flex flex-wrap items-center gap-2">
       <div class="flex items-center justify-center gap-2">

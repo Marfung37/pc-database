@@ -1,5 +1,5 @@
-import { DEFAULT_KICKTABLE, DEFAULT_HOLD_TYPE } from '$lib/constants';
-import type { Queue, SetupID } from '$lib/types';
+import { DEFAULT_KICKTABLE, DEFAULT_HOLD_TYPE } from '#lib/constants.ts';
+import type { Queue, SetupID } from '#lib/types.ts';
 
 const PAGE_SIZE = 20;
 

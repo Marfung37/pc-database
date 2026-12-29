@@ -1,12 +1,12 @@
 import { redirect } from '@sveltejs/kit';
 import { fail } from '@sveltejs/kit';
-import { isQueue } from '$lib/utils/queueUtils';
-import { getDatabaseSetups } from '$lib/server/database.js';
-import { formAction, setupIDSchema, pcSchema, queueSchema } from '$lib/server/forms';
+import { isQueue } from '#lib/utils/queueUtils.ts';
+import { getDatabaseSetups } from '#lib/server/database.js';
+import { formAction, setupIDSchema, pcSchema, queueSchema } from '#lib/server/forms.ts';
 import { z } from 'zod';
-import { m } from '$lib/paraglide/messages.js';
+import { m } from '#lib/paraglide/messages.js';
 import type { Actions, PageServerLoad } from './$types';
-import type { Queue } from '$lib/types';
+import type { Queue } from '#lib/types.ts';
 
 interface FilterOptions {
   pc?: number;

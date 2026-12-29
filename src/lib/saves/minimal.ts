@@ -23,7 +23,7 @@ interface Graph {
 }
 
 export function csvToPatterns(data: string) {
-  const patterns = parse(data, {
+  const patterns = parse<pathRow>(data, {
     cast: (value, { index }) => {
       if (index === 1) {
         return Number(value);

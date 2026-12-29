@@ -1,4 +1,4 @@
-import type { Enums, Tables, Database } from '$lib/supabaseTypes';
+import type { Enums, Tables, Database } from '#lib/supabaseTypes.ts';
 
 export type User = Tables<'users'>;
 export type Setup = Tables<'setups'>;

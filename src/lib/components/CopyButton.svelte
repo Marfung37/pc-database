@@ -1,11 +1,16 @@
-<script>
+<script lang="ts">
   import Copy from '@lucide/svelte/icons/copy';
   import CopyCheck from '@lucide/svelte/icons/copy-check';
 
-  export let textToCopy = '';
-  export let hoverText = textToCopy;
+  let {
+    textToCopy = '',
+    hoverText = textToCopy
+  }: {
+    textToCopy?: string;
+    hoverText?: string;
+  } = $props();
 
-  let isCopy = false;
+  let isCopy = $state(false);
 
   /**
    * Handles the click event to copy the text to the clipboard.
@@ -29,7 +34,7 @@
   }
 </script>
 
-<button class="group relative" on:click={handleCopyClick} tabindex="0">
+<button class="group relative" onclick={handleCopyClick} tabindex="0">
   <div class="tooltip">
     <span class="tooltip-content text-lg">
       {hoverText}

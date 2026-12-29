@@ -1,8 +1,8 @@
-import { TetrisBoardPiece } from '$lib/tetris/TetrisBoardPiece';
-import { PieceEnum } from '$lib/tetris/pieceData';
+import { TetrisBoardPiece } from '#lib/tetris/TetrisBoardPiece.ts';
+import { PieceEnum } from '#lib/tetris/pieceData.ts';
 import { encoder, Field } from 'tetris-fumen';
-import type { Fumen, Mino } from '$lib/types';
-import { decodeWrapper } from '$lib/utils/fumenUtils';
+import type { Fumen, Mino } from '#lib/types.ts';
+import { decodeWrapper } from '#lib/utils/fumenUtils.ts';
 
 export class TetrisBoard {
   public width: number;

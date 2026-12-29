@@ -1,4 +1,4 @@
-import { get_offsets, get_colour, PieceEnum, Rotation } from '$lib/tetris/pieceData';
+import { get_offsets, get_colour, PieceEnum, Rotation } from '#lib/tetris/pieceData.ts';
 
 interface Pos {
   x: number;

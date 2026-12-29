@@ -1,16 +1,14 @@
 <script>
   // shortcut for home page
-  import { m } from '$lib/paraglide/messages.js';
+  import { m } from '#lib/paraglide/messages.js';
 
-  export let icon;
-  export let name;
-  export let description;
-  export let href;
+  let { icon, name, description, href } = $props();
+  const Icon = $derived(icon);
 </script>
 
 <article class="m-4 flex w-80 flex-col rounded-md border border-black p-4">
   <div class="flex flex-1 flex-col items-center gap-4 pb-4">
-    <svelte:component this={icon} size={32} />
+    <Icon size="32" />
     <h2 class="text-2xl font-bold">{name}</h2>
     <p class="text-center text-lg">{description}</p>
   </div>

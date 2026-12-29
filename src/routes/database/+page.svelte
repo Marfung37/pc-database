@@ -3,8 +3,8 @@
   import { resolve } from '$app/paths';
   import { enhance } from '$app/forms';
   import { goto, invalidate } from '$app/navigation';
-  import { m } from '$lib/paraglide/messages.js';
-  import SetupMiniInfo from '$lib/components/SetupMiniInfo.svelte';
+  import { m } from '#lib/paraglide/messages.js';
+  import SetupMiniInfo from '#lib/components/SetupMiniInfo.svelte';
 
   const { data } = $props();
 
@@ -28,10 +28,11 @@
     { id: 9, pc: '9th' }
   ];
 
-  let params = $derived(page.url.searchParams);
-  const pcNumber: number | null = $derived(
-    params.get('pc') !== null ? parseInt(params.get('pc')!) : null
-  );
+  const params = $derived(page.url.searchParams);
+  const pcNumber: number | null = $derived.by(() => {
+    const pc = params.get('pc');
+    return pc !== null ? parseInt(pc) : null;
+  });
   const leftover = $derived(params.get('leftover'));
 
   let loading = $state(false);
@@ -57,24 +58,28 @@
   });
 
   async function changePC(value: number) {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+    const params = new URLSearchParams(page.url.searchParams.toString());
     if (value == -1) {
       params.delete('pc');
     } else {
       params.set('pc', String(value));
     }
 
-    await goto(resolve(`/database?${params.toString()}`));
+    await goto(resolve(`database?${params.toString()}`));
     await invalidate('setups');
   }
 
   async function changeLeftover(value: string) {
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
+    const params = new URLSearchParams(page.url.searchParams.toString());
     if (value == 'All') {
       params.delete('leftover');
     } else {
       params.set('leftover', value);
     }
 
-    await goto(resolve(`/database?${params.toString()}`));
+    await goto(resolve(`database?${params.toString()}`));
     await invalidate('setups');
   }
 </script>
@@ -152,7 +157,7 @@
       <form
         method="POST"
         action="?/loadMore"
-        use:enhance={() => {
+        {@attach enhance(() => {
           loading = true;
           return async ({ result }) => {
             if (result.type === 'success') {
@@ -167,7 +172,7 @@
             }
             loading = false;
           };
-        }}
+        })}
         class="w-full flex justify-center"
       >
         <input name="pc" value={pcNumber} type="hidden" />

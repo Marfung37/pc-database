@@ -1,13 +1,13 @@
 import { fail } from '@sveltejs/kit';
-import { BAG } from '$lib/constants';
-import { PCNUM2LONUM } from '$lib/utils/formulas';
-import { setupFinder } from '$lib/utils/setupFinder';
-import { formAction, pcSchema, queueSchema } from '$lib/server/forms';
+import { BAG } from '#lib/constants.ts';
+import { PCNUM2LONUM } from '#lib/utils/formulas.ts';
+import { setupFinder } from '#lib/utils/setupFinder.ts';
+import { formAction, pcSchema, queueSchema } from '#lib/server/forms.ts';
 import { z } from 'zod';
-import { m } from '$lib/paraglide/messages.js';
-import { getLocale } from '$lib/paraglide/runtime';
+import { m } from '#lib/paraglide/messages.js';
+import { getLocale } from '#lib/paraglide/runtime.js';
 import type { Actions, PageServerLoad } from './$types';
-import type { Queue } from '$lib/types';
+import type { Queue } from '#lib/types.ts';
 
 export const load: PageServerLoad = async () => {};
 

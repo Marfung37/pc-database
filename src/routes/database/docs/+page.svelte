@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { m } from '$lib/paraglide/messages.js';
+  import { m } from '#lib/paraglide/messages.js';
   import Hash from './hash.svx';
   import Path from './path.svx';
 </script>
@@ -34,10 +34,10 @@
     <tbody>
       <tr>
         <td>Leftover</td>
-        <td
-          >Pieces from the bag from the previous PC. Ex: TSZ to solve PCO and have the leftover ILJO
-          on 2nd</td
-        >
+        <td>
+          Pieces from the bag from the previous PC. Ex: TSZ to solve PCO and have the leftover ILJO
+          on 2nd
+        </td>
       </tr>
       <tr>
         <td>Build</td>
@@ -45,24 +45,28 @@
       </tr>
       <tr>
         <td>Cover Pattern</td>
-        <td
-          ><a
+        <td>
+          <a
             class="text-blue-600 hover:text-blue-800"
             href="https://github.com/Marfung37/ExtendedSfinderPieces"
-            target="_blank">Extended pieces</a
-          > stating the when to build the setup. Ex: OQB may need S before Z for next step</td
-        >
+            target="_blank"
+          >
+            Extended pieces
+          </a> stating the when to build the setup. Ex: OQB may need S before Z for next step
+        </td>
       </tr>
       <tr>
         <td>Solve Pattern</td>
-        <td
-          ><a
+        <td>
+          <a
             class="text-blue-600 hover:text-blue-800"
             href="https://github.com/Marfung37/ExtendedSfinderPieces"
-            target="_blank">Extended pieces</a
-          > stating what pieces to solve. May be related to cover pattern if cover pattern depends on
-          pieces not in build</td
-        >
+            target="_blank"
+          >
+            Extended pieces
+          </a> stating what pieces to solve. May be related to cover pattern if cover pattern depends
+          on pieces not in build
+        </td>
       </tr>
     </tbody>
   </table>
@@ -107,19 +111,19 @@
       </tr>
       <tr>
         <td>Duplicate Piece</td>
-        <td
-          >Maps duplicate leftover piece to 0-7. No duplicate -> <code class="inline">0</code>,
+        <td>
+          Maps duplicate leftover piece to 0-7. No duplicate -> <code class="inline">0</code>,
           <code class="inline">T</code>
-          -> 1, &hellip;, and <code class="inline">O</code> -> 7</td
-        >
+          -> 1, &hellip;, and <code class="inline">O</code> -> 7
+        </td>
       </tr>
       <tr>
         <td>Leftover Pieces</td>
-        <td
-          >Inverted bitmap of existence of each piece in leftover in <code class="inline"
-            >TILJSZO</code
-          > order</td
-        >
+        <td>
+          Inverted bitmap of existence of each piece in leftover in <code class="inline">
+            TILJSZO
+          </code> order
+        </td>
       </tr>
       <tr>
         <td>Solve Length</td>
@@ -131,10 +135,10 @@
       </tr>
       <tr>
         <td>Build Pieces</td>
-        <td
-          >Inverted counts of each piece in build in <code class="inline">TILJSZO</code> order with two
-          bits per piece</td
-        >
+        <td>
+          Inverted counts of each piece in build in <code class="inline">TILJSZO</code> order with two
+          bits per piece
+        </td>
       </tr>
       <tr>
         <td>Fumen Hash</td>
@@ -161,8 +165,10 @@
     <a
       class="text-blue-600 hover:text-blue-800"
       href="https://en.wikipedia.org/wiki/Diversity_index#Shannon_index"
-      target="_blank">entropy</a
-    > of the output leading to the above functions.
+      target="_blank"
+    >
+      entropy
+    </a> of the output leading to the above functions.
   </p>
   <p>
     The cover hash is intended to distribute setups with same values except cover pattern for use
@@ -254,10 +260,9 @@
       </tr>
       <tr>
         <td>Leftover Pieces</td>
-        <td
-          >TTIO has the pieces TIO -> 1st, 2nd and 7th bit unset = <code>0011110<sub>2</sub></code
-          ></td
-        >
+        <td>
+          TTIO has the pieces TIO -> 1st, 2nd and 7th bit unset = <code>0011110<sub>2</sub></code>
+        </td>
       </tr>
       <tr>
         <td>Solve Length</td>
@@ -269,13 +274,13 @@
       </tr>
       <tr>
         <td>Build Pieces</td>
-        <td
-          >Build TIO has 1 T, 1 I, and 1 O. Computing bitwise NOT or decrement from 3 gives <code
-            >10<sub>2</sub></code
-          >
+        <td>
+          Build TIO has 1 T, 1 I, and 1 O. Computing bitwise NOT or decrement from 3 gives <code>
+            10<sub>2</sub>
+          </code>
           for TIO subsection and <code>11<sub>2</sub></code> for LJSZ subsection ->
-          <code>10101111111110<sub>2</sub></code></td
-        >
+          <code>10101111111110<sub>2</sub></code>
+        </td>
       </tr>
       <tr>
         <td>Fumen Hash</td>
@@ -283,18 +288,18 @@
       </tr>
       <tr>
         <td>Cover Hash</td>
-        <td
-          >Run <code>cover_pattern_hash</code> on the cover pattern to get 1 =
-          <code>01<sub>2</sub></code></td
-        >
+        <td>
+          Run <code>cover_pattern_hash</code> on the cover pattern to get 1 =
+          <code>01<sub>2</sub></code>
+        </td>
       </tr>
       <tr>
         <td>Unique ID</td>
-        <td
-          >No other existing setups in original dataset conflict for first 40 bits -> 255 = <code
-            >11111111<sub>2</sub></code
-          ></td
-        >
+        <td>
+          No other existing setups in original dataset conflict for first 40 bits -> 255 = <code>
+            11111111<sub>2</sub>
+          </code>
+        </td>
       </tr>
     </tbody>
   </table>
@@ -321,8 +326,10 @@
     <a
       class="text-blue-600 hover:text-blue-800"
       href="https://github.com/Marfung37/ExtendedSfinderPieces"
-      target="_blank">materialized/label path</a
+      target="_blank"
     >
+      materialized/label path
+    </a>
     from the <code>setup_oqb_links</code> table that contain the parent/previous setup for each
     setup. Similarly, <code>oqb_depth</code> is automatically populated for depth of the setup, equivalently
     the number of ancestor setups/nodes.
@@ -335,8 +342,10 @@
     The cover pattern is in <a
       class="text-blue-600 hover:text-blue-800"
       href="https://github.com/Marfung37/ExtendedSfinderPieces"
-      target="_blank">extended pieces</a
-    > notation and used to restrict what queues that the setup covers.
+      target="_blank"
+    >
+      extended pieces
+    </a> notation and used to restrict what queues that the setup covers.
   </p>
   <p>
     The cover pattern does not need to be exactly the correct coverage. The <code>cover_data</code> in
@@ -406,29 +415,35 @@
       </tr>
       <tr>
         <td>arc</td>
-        <td
-          >Kicktable made for <a
+        <td>
+          Kicktable made for <a
             class="text-blue-600 hover:text-blue-800"
             href="https://asc.winternebs.com/"
-            target="_blank">Ascension</a
-          > supported in Tetrio</td
-        >
+            target="_blank"
+          >
+            Ascension
+          </a> supported in Tetrio
+        </td>
       </tr>
       <tr>
-        <td
-          ><a
+        <td>
+          <a
             class="text-blue-600 hover:text-blue-800"
             href="https://github.com/tetrio/issues/issues/310"
-            target="_blank">tetrax</a
-          ></td
-        >
-        <td
-          >Kicktable made for <a
+            target="_blank"
+          >
+            tetrax
+          </a>
+        </td>
+        <td>
+          Kicktable made for <a
             class="text-blue-600 hover:text-blue-800"
             href="https://tetralegends.app/"
-            target="_blank">Tetris Legends</a
-          > supported in Tetrio</td
-        >
+            target="_blank"
+          >
+            Tetris Legends
+          </a> supported in Tetrio
+        </td>
       </tr>
     </tbody>
   </table>
@@ -464,22 +479,26 @@
     This table is to store save data following the notation used in <a
       class="text-blue-600 hover:text-blue-800"
       href="https://github.com/Marfung37/PC-Saves-Get"
-      target="_blank">PC-Saves-Get</a
+      target="_blank"
     >
+      PC-Saves-Get
+    </a>
     stored in <code>save</code> column.
   </p>
 
   <p>
-    Priority save percent/fraction is values in an array of the priority of that save. Ex: <code
-      >T,I,O</code
-    >
+    Priority save percent/fraction is values in an array of the priority of that save. Ex: <code>
+      T,I,O
+    </code>
     on 2nd and wanted to know percent of getting <code>T</code> then remaining percent for
     <code>I</code>
     then <code>O</code>. This corresponds with the <code>--best-save</code> flag on
     <a
       class="text-blue-600 hover:text-blue-800"
       href="https://github.com/Marfung37/PC-Saves-Get"
-      target="_blank">PC-Saves-Get</a
+      target="_blank"
     >
+      PC-Saves-Get
+    </a>
   </p>
 </div>

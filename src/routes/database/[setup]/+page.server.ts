@@ -1,19 +1,19 @@
 import { fail, error } from '@sveltejs/kit';
-import { isQueue } from '$lib/utils/queueUtils';
-import { isSetupID } from '$lib/utils/id';
-import { subStringSet, setupFinder, getSetup } from '$lib/utils/setupFinder';
-import { percent } from '$lib/saves/percent';
-import { Fraction } from '$lib/saves/fraction';
-import { WANTED_SAVE_DELIMITER } from '$lib/saves/constants';
-import { decompressPath, generateBucketPathFilename } from '$lib/utils/compression';
-import { PATH_UPLOAD_BUCKET } from '$env/static/private';
-import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$env/static/public';
-import { formAction, setupIDSchema, pcSchema, queueSchema } from '$lib/server/forms';
+import { isQueue } from '#lib/utils/queueUtils.ts';
+import { isSetupID } from '#lib/utils/id.ts';
+import { subStringSet, setupFinder, getSetup } from '#lib/utils/setupFinder.ts';
+import { percent } from '#lib/saves/percent.ts';
+import { Fraction } from '#lib/saves/fraction.ts';
+import { WANTED_SAVE_DELIMITER } from '#lib/saves/constants.ts';
+import { decompressPath, generateBucketPathFilename } from '#lib/utils/compression.ts';
+import { PATH_UPLOAD_BUCKET } from '$app/env/private';
+import { PUBLIC_DEFAULT_KICKTABLE, PUBLIC_DEFAULT_HOLDTYPE } from '$app/env/public';
+import { formAction, setupIDSchema, pcSchema, queueSchema } from '#lib/server/forms.ts';
 import { z } from 'zod';
-import { getLocale } from '$lib/paraglide/runtime';
-import { m } from '$lib/paraglide/messages.js';
+import { getLocale } from '#lib/paraglide/runtime.js';
+import { m } from '#lib/paraglide/messages.js';
 import type { Actions, PageServerLoad } from './$types';
-import type { Queue, SetupID, Kicktable, HoldType } from '$lib/types';
+import type { Queue, SetupID, Kicktable, HoldType } from '#lib/types.ts';
 
 export const load: PageServerLoad = async ({ params }) => {
   let setupid: string,
@@ -132,30 +132,20 @@ export const actions: Actions = {
         return b.solve_percent - a.solve_percent;
       });
 
-      return {
-        success: true,
-        setups
-      };
+      return { success: true, setups };
     }
   ),
+
   savesPercent: formAction(
     savesSchema(),
     { errorKey: 'savesErrors' },
     async ({ data: { pc, leftover, build, setupid, wantedSaves }, locals: { supabase } }) => {
-      const returnData = {
-        wantedSaves,
-        setupid,
-        build,
-        leftover,
-        pc
-      };
-
+      const returnData = { wantedSaves, setupid, build, leftover, pc };
       const filename = generateBucketPathFilename(
         setupid,
         PUBLIC_DEFAULT_KICKTABLE as Kicktable,
         PUBLIC_DEFAULT_HOLDTYPE as HoldType
       );
-
       const { data: fileExists, error: existError } = await supabase.storage
         .from(PATH_UPLOAD_BUCKET)
         .exists(filename);

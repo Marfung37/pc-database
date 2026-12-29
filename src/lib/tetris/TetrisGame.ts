@@ -1,12 +1,19 @@
-import type { Queue } from '$lib/types';
-import { TetrisQueue } from '$lib/tetris/TetrisQueue';
-import { TetrisBoard } from '$lib/tetris/TetrisBoard';
-import { TetrisBoardPiece } from '$lib/tetris/TetrisBoardPiece';
-import { PRNG, type Seed } from '$lib/tetris/random';
-import type { Action } from '$lib/tetris/Keybind';
-import { type ParsedPattern, parsePattern, randomSfinderPieces } from '$lib/utils/pieces';
-import { PCSIZE, BOARDHEIGHT } from '$lib/constants';
-import { get_kicks, spin_cw, spin_ccw, spin_180, PieceEnum, Rotation } from '$lib/tetris/pieceData';
+import type { Queue } from '#lib/types.ts';
+import { TetrisQueue } from '#lib/tetris/TetrisQueue.ts';
+import { TetrisBoard } from '#lib/tetris/TetrisBoard.ts';
+import { TetrisBoardPiece } from '#lib/tetris/TetrisBoardPiece.ts';
+import { PRNG, type Seed } from '#lib/tetris/random.ts';
+import type { Action } from '#lib/tetris/Keybind.ts';
+import { type ParsedPattern, parsePattern, randomSfinderPieces } from '#lib/utils/pieces/index.ts';
+import { PCSIZE, BOARDHEIGHT } from '#lib/constants.ts';
+import {
+  get_kicks,
+  spin_cw,
+  spin_ccw,
+  spin_180,
+  PieceEnum,
+  Rotation
+} from '#lib/tetris/pieceData.ts';
 
 const PREVIEWSIZE = 5;
 const INITIALY = 19;

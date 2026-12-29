@@ -29,7 +29,7 @@ async function runUploads(batchSize: number = 1000, dry: boolean = true) {
     }
 
     for (let setup of setups) {
-      let down = false;
+      let down: boolean;
       const chainIds: Set<string> = new Set();
       const setupStack = [];
       do {

@@ -1,9 +1,9 @@
 import { fail } from '@sveltejs/kit';
 import type { RequestEvent, Action } from '@sveltejs/kit';
 import { z, type ZodType } from 'zod';
-import * as m from '$lib/paraglide/messages';
-import { queueRegex } from '$lib/utils/queueUtils';
-import type { SetupID, Queue } from '$lib/types';
+import * as m from '#lib/paraglide/messages.js';
+import { queueRegex } from '#lib/utils/queueUtils.ts';
+import type { SetupID, Queue } from '#lib/types.ts';
 
 const DEFAULT = {
   errorKey: 'errors'

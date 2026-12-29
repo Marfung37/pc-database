@@ -500,7 +500,7 @@ async function parseSetupInput(
 
   // add mirror setups and setting parent ids
   const originalLength = csvData.length;
-  let foundSomething = false;
+  let foundSomething: boolean;
   while (mirrorChecked.some((b) => !b)) {
     foundSomething = false;
     for (let i = 0; i < originalLength; i++) {

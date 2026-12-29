@@ -2,8 +2,8 @@ import { Parser as WantedSavesParser, evaluateAstAll, type AST } from './parser'
 import { SavesReader } from './savesReader';
 import { patternsToGraph, findMinimalNodes } from './minimal';
 import { Fraction } from './fraction';
-import { fumenCombine, fumenCombineComments } from '$lib/utils/fumenUtils';
-import type { Queue, Fumen } from '$lib/types';
+import { fumenCombine, fumenCombineComments } from '#lib/utils/fumenUtils.ts';
+import type { Queue, Fumen } from '#lib/types.ts';
 import type { pathRow } from './types';
 
 export interface FilterOutput {

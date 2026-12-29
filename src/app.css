@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import './lib/styles/prism-one-light.css';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 @font-face {
@@ -10,7 +9,7 @@
     format('woff');
 }
 
-@plugin "daisyui" {
+@plugin 'daisyui' {
   /* Disable all other themes which forces the default theme created below. You can add a dark mode theme using daisyui if you like, and it will automatically use it when the user's system is in dark mode. Docs: https://daisyui.com/docs/themes/ */
   themes:
     silk --default,
@@ -101,4 +100,12 @@ button[disabled].authBtn::before {
 
 .mino {
   font-family: 'MinoFont';
+}
+
+/* Add background for github code blocks */
+pre.twinkleplop {
+  padding: 1rem;
+  overflow-x: auto;
+  background: var(--twp-background);
+  border-radius: 0.5rem;
 }

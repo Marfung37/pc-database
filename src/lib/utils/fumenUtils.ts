@@ -1,6 +1,6 @@
 import { decoder, encoder, Field, type Page, type Mino } from 'tetris-fumen';
-import type { Fumen } from '$lib/types';
-import { PCSIZE, mirrorPieces } from '$lib/constants';
+import type { Fumen } from '#lib/types.ts';
+import { PCSIZE, mirrorPieces } from '#lib/constants.ts';
 
 function getFieldHeight(field: Field): number {
   return field.str({ reduced: true, garbage: false }).split('\n').length;
@@ -56,8 +56,8 @@ export function decodeWrapper(fumen: Fumen): Page[] {
   let pages: Page[];
   try {
     pages = decoder.decode(fumen);
-  } catch (_err) {
-    throw new Error(`Fumen ${fumen} could not be decoded`);
+  } catch (err) {
+    throw new Error(`Fumen ${fumen} could not be decoded`, { cause: err });
   }
 
   return pages;

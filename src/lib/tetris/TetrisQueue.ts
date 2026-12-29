@@ -1,6 +1,6 @@
-import { PRNG } from '$lib/tetris/random';
-import type { Queue, Piece } from '$lib/types';
-import { type PieceEnum, get_piece_number } from '$lib/tetris/pieceData';
+import { PRNG } from '#lib/tetris/random.ts';
+import type { Queue, Piece } from '#lib/types.ts';
+import { type PieceEnum, get_piece_number } from '#lib/tetris/pieceData.ts';
 
 // Tetris 7 bag queue generation
 const BAGSIZE = 7;

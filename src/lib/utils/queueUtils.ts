@@ -1,5 +1,5 @@
-import type { Queue } from '$lib/types';
-import { BAG, PIECEVAL, mirrorPieces } from '$lib/constants';
+import type { Queue } from '#lib/types.ts';
+import { BAG, PIECEVAL, mirrorPieces } from '#lib/constants.ts';
 
 export const queueRegex = new RegExp(`^[${BAG}]+$`);
 

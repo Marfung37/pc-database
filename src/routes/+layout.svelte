@@ -1,19 +1,19 @@
 <script lang="ts">
   import '../app.css';
+  import '@twinkleplop/theme-github';
   import { resolve } from '$app/paths';
-  import { m } from '$lib/paraglide/messages.js';
+  import { m } from '#lib/paraglide/messages.js';
   import { invalidate } from '$app/navigation';
   import { onMount } from 'svelte';
-  import LocaleSwitcher from '$lib/components/LocaleSwitcher.svelte';
+  import LocaleSwitcher from '#lib/components/LocaleSwitcher.svelte';
   import { Toaster } from 'svelte-sonner';
 
-  export let data;
+  let { data, children } = $props();
 
-  let { supabase, session } = data;
-  $: ({ supabase, session } = data);
+  let { supabase, session } = $derived(data);
 
   onMount(() => {
-    const { data } = supabase.auth.onAuthStateChange((event, newSession) => {
+    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
       if (newSession?.expires_at !== session?.expires_at) {
         invalidate('supabase:auth');
       }
@@ -33,9 +33,9 @@
 <div class="flex h-screen flex-col">
   <div class="navbar bg-base-100 container mx-auto">
     <div class="flex flex-1 items-center">
-      <a class="btn btn-ghost hover:bg-base-content/10 text-xl normal-case" href={resolve('/')}
-        >{m.website_name()}</a
-      >
+      <a class="btn btn-ghost hover:bg-base-content/10 text-xl normal-case" href={resolve('/')}>
+        {m.website_name()}
+      </a>
     </div>
     <div class="flex-none">
       <ul class="menu menu-horizontal hidden px-1 text-lg font-bold sm:flex sm:items-center">
@@ -60,13 +60,14 @@
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
-              ><path
+            >
+              <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
                 stroke-width="2"
                 d="M4 6h16M4 12h16M4 18h7"
-              /></svg
-            >
+              ></path>
+            </svg>
           </label>
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <ul
@@ -89,6 +90,6 @@
   </div>
 
   <div class="flex-1">
-    <slot />
+    {@render children?.()}
   </div>
 </div>
