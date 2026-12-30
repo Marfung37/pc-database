@@ -18,6 +18,13 @@ SET
   )
 $$;
 
+CREATE OR REPLACE FUNCTION public.get_current_user () RETURNS uuid LANGUAGE SQL
+SET
+  search_path = public AS $$
+  SELECT users.user_id FROM users
+    WHERE users.auth_id = (SELECT auth.uid())
+$$;
+
 -- schema metadata RLS
 -- SELECT all
 -- INSERT admin only
@@ -729,5 +736,101 @@ CREATE POLICY delete_set_tags ON set_tags FOR DELETE TO authenticated USING (
   (
     SELECT
       public.has_edit_permission ()
+  )
+);
+
+-- pull_requests RLS
+-- SELECT pull_requests
+-- INSERT if authenticated
+-- UPDATE if admin
+-- DELETE if admin
+ALTER TABLE pull_requests ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS view_pull_requests ON pull_requests;
+
+CREATE POLICY view_pull_requests ON pull_requests FOR
+SELECT
+  TO authenticated,
+  anon USING (true);
+
+DROP POLICY IF EXISTS edit_pull_requests ON pull_requests;
+
+CREATE POLICY edit_pull_requests ON pull_requests FOR INSERT TO authenticated
+WITH
+  CHECK (true);
+
+DROP POLICY IF EXISTS update_pull_requests ON pull_requests;
+
+CREATE POLICY update_pull_requests ON pull_requests
+FOR UPDATE
+  TO authenticated USING (
+    (
+      SELECT
+        public.has_admin_permission ()
+    )
+  );
+
+DROP POLICY IF EXISTS delete_pull_requests ON pull_requests;
+
+CREATE POLICY delete_pull_requests ON pull_requests FOR DELETE TO authenticated USING (
+  (
+    SELECT
+      public.has_admin_permission ()
+  )
+);
+
+-- pr_posts RLS
+-- SELECT pr_posts
+-- INSERT if authenticated
+-- UPDATE if authenticated, owns, only content
+-- DELETE if authenticated and owns
+ALTER TABLE pr_posts ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS view_pr_posts ON pr_posts;
+
+CREATE POLICY view_pr_posts ON pr_posts FOR
+SELECT
+  TO authenticated,
+  anon USING (true);
+
+DROP POLICY IF EXISTS edit_pr_posts ON pr_posts;
+
+CREATE POLICY edit_pr_posts ON pr_posts FOR INSERT TO authenticated
+WITH
+  CHECK (true);
+
+DROP POLICY IF EXISTS update_pr_posts ON pr_posts;
+
+CREATE POLICY update_pr_posts ON pr_posts
+FOR UPDATE
+  TO authenticated USING (
+    (
+      SELECT
+        EXISTS (
+          SELECT
+            1
+          FROM
+            pr_posts
+          WHERE
+            user_id = public.get_current_user ()
+            OR public.has_admin_permission ()
+        )
+    )
+  );
+
+DROP POLICY IF EXISTS delete_pr_posts ON pr_posts;
+
+CREATE POLICY delete_pr_posts ON pr_posts FOR DELETE TO authenticated USING (
+  (
+    SELECT
+      EXISTS (
+        SELECT
+          1
+        FROM
+          pr_posts
+        WHERE
+          user_id = public.get_current_user ()
+          OR public.has_admin_permission ()
+      )
   )
 );

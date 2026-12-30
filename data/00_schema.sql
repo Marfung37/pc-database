@@ -353,7 +353,7 @@ BEGIN
 END
 $$;
 
--- prevent directly affecting generated columns
+-- explicitly prevent directly affecting generated columns
 REVOKE INSERT,
 UPDATE,
 DELETE ON setup_oqb_paths

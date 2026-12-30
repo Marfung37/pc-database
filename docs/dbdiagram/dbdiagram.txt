@@ -26,7 +26,7 @@ enum pr_status {
   verifying
   verified
   failed
-  rejected
+  closed
   published
 }
 
@@ -189,19 +189,18 @@ table auth.users {
 
 // pr system for adding/modifying database
 table pull_requests {
-  pr_id                uuid         [primary key, default: `gen_random_uuid()`]
-  owner                uuid         [not null, ref: > users.user_id]
-  created_at           timestamptz  [not null, default: `now()`]
-  status               pr_status    [not null, default: "pending"]
-  verification_results jsonb
+  pr_id                int          [primary key, increment]
+  owner                uuid         [not null, ref: > users.user_id, note: 'Owner of pull request that can change file']
+  created_at           timestamptz  [not null, default: `now()`, note: 'Time of creation']
+  status               pr_status    [not null, default: "pending", note: 'Status of pull request ']
 }
 
 table pr_posts {
   post_id          uuid         [primary key, default: `gen_random_uuid()`]
   pr_id            uuid         [not null, ref: > pull_requests.pr_id]
-  user_id          uuid         [not null, ref: > users.user_id]
-  created_at       timestamptz  [default:  `now()`]
-  content          text         [not null]
+  user_id          uuid         [not null, ref: > users.user_id, note: "Owner of post"]
+  created_at       timestamptz  [default:  `now()`, note: 'Time of creation']
+  content          text         [not null, note: 'Content of post to pull request']
 }
 
 Ref: statistics.setup_id > setups.setup_id        [delete: cascade, update: cascade]
