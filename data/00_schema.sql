@@ -376,12 +376,3 @@ FROM
   PUBLIC,
   authenticated,
   anon;
-
--- set the metadata
-INSERT INTO
-  schema_metadata (version, description)
-VALUES
-  (
-    '2.3.0',
-    'Moves oqb in setupid to be after leftovers'
-  );

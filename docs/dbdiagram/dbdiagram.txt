@@ -190,6 +190,7 @@ table auth.users {
 // pr system for adding/modifying database
 table pull_requests {
   pr_id                int          [primary key, increment]
+  title                text         [not null, note: 'Title of pull request']
   owner                uuid         [not null, ref: > users.user_id, note: 'Owner of pull request that can change file']
   created_at           timestamptz  [not null, default: `now()`, note: 'Time of creation']
   status               pr_status    [not null, default: "pending", note: 'Status of pull request ']
